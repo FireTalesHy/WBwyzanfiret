@@ -351,11 +351,24 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 
-/* Le panneau de gauche n'a qu'un jeu : il reste en place pendant
-   qu'on fait défiler les deux jeux de droite (si l'écran est assez haut). */
-.side--left { align-self: start; }
-@media (min-width: 961px) and (min-height: 860px) {
-  .side--left { position: sticky; top: 24px; }
+.side { align-self: start; }
+
+/* Sur ordinateur, chaque panneau défile pour lui-même : la molette au-dessus
+   d'un dev ne fait bouger que sa page (overscroll contenu, la page ne suit pas). */
+@media (min-width: 961px) {
+  .side {
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(239, 34, 52, 0.55) transparent;
+    scroll-padding-top: 24px;
+  }
+  .side::-webkit-scrollbar { width: 8px; }
+  .side::-webkit-scrollbar-track { background: transparent; margin: 28px 0; }
+  .side::-webkit-scrollbar-thumb { background: rgba(239, 34, 52, 0.5); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  .side::-webkit-scrollbar-thumb:hover { background-color: var(--red); }
 }
 
 .side__micro {
