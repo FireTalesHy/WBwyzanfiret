@@ -1,4 +1,4 @@
-# Deux devs, trois jeux
+# GameBank
 
 **▶ Voir le site : https://firetaleshy.github.io/WBwyzanfiret/**
 

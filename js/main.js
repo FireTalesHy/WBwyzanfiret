@@ -105,14 +105,7 @@
   }
 
   /* ---------- rendu ---------- */
-  players.forEach((p, i) => {
-    split.append(side(p, i));
-    if (i === 0) {
-      const d = el("div", "divider", '<span class="divider__line"></span><span class="divider__knot">×</span><span class="divider__line"></span>');
-      d.setAttribute("aria-hidden", "true");
-      split.append(d);
-    }
-  });
+  players.forEach((p, i) => split.append(side(p, i)));
 
   /* ---------- sprites du fond ---------- */
   const sprites = [];

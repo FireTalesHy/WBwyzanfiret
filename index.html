@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deux devs, trois jeux</title>
-  <meta name="claude:search" content="Site vitrine de deux développeurs de jeux indé, en verre dépoli blanc avec des accents rouges et du texte noir, coupé en deux au milieu. Chaque côté montre un profil, des GIF de gameplay et un bouton Jouer qui ouvre le jeu : YokusoTD, Pechadophin et Rap Manager. Portfolio de jeux web façon glassmorphism, avec des sprites pixel art qui flottent derrière le verre.">
+  <title>GameBank</title>
+  <meta name="claude:search" content="GameBank : site vitrine de deux développeurs de jeux indé, en verre dépoli blanc avec des accents rouges et du texte noir, coupé en deux au milieu. Chaque côté montre un profil, des GIF de gameplay et un bouton Jouer qui ouvre le jeu : YokusoTD, Pechadophin et Rap Manager. Portfolio de jeux web façon glassmorphism, avec des sprites pixel art qui flottent derrière le verre.">
   <meta name="description" content="Les jeux de Wyzan et FireTalesHy : YokusoTD, Pechadophin et Rap Manager. Jouables dans le navigateur.">
   <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,11 +29,26 @@
 
   <header class="topbar">
     <a class="brand" href="./" aria-label="Accueil">
-      <span class="brand__mark glass">W<i>×</i>F</span>
-      <span class="brand__text">Studio de jeux indé</span>
+      <span class="brand__mark glass">G<i>B</i></span>
+      <span class="brand__text">GameBank</span>
     </a>
     <p class="topbar__meta glass"><span class="dot"></span>2 devs · 3 jeux · jouables dans le navigateur</p>
   </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+   <div class="hero__card glass">
+    <p class="hero__eyebrow"><span class="hero__tick"></span>Collectif de jeux indé · depuis 2025</p>
+    <h1 class="hero__title" id="hero-title">Game<span>Bank</span></h1>
+    <p class="hero__lead">La banque de jeux de <strong>Wyzan</strong> et <strong>FireTalesHy</strong>. Tower defense, plateforme, gestion : tout se joue directement dans le navigateur, sans rien installer.</p>
+    <ul class="hero__stats">
+      <li class="glass"><b>2</b><span>devs</span></li>
+      <li class="glass"><b>3</b><span>jeux</span></li>
+      <li class="glass"><b>0&nbsp;€</b><span>gratuit</span></li>
+      <li class="glass"><b>PC</b><span>& mobile</span></li>
+    </ul>
+    <a class="hero__scroll" href="#split">Choisis ton jeu <span aria-hidden="true">↓</span></a>
+   </div>
+  </section>
 
   <main class="split" id="split">
     <!-- rempli par js/main.js depuis js/data.js -->
