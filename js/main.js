@@ -75,12 +75,14 @@
         <span class="play__arrow">${arrowIcon}</span>
       </a>`;
 
-    card.append(shot, body);
+    const frame = el("div", "game__frame");
+    frame.append(shot);
+    card.append(frame, body);
     return card;
   }
 
   function side(p, i) {
-    const s = el("section", `side side--${i === 0 ? "left" : "right"}`);
+    const s = el("section", `side glass side--${i === 0 ? "left" : "right"}`);
     s.setAttribute("aria-labelledby", `${p.id}-name`);
 
     const top = el("div", "side__micro");

@@ -29,7 +29,7 @@ window.SITE = {
       ],
       sprites: [
         { src: "assets/sprites/yk-hydra.png", x: 4, y: 64, size: 300, depth: 26, rot: -6 },
-        { src: "assets/sprites/yk-oni-king.png", x: 36, y: 14, size: 160, depth: 38, rot: 8 },
+        { src: "assets/sprites/yk-oni-king.png", x: 50, y: 64, size: 140, depth: 38, rot: 8 },
         { src: "assets/sprites/yk-samurai.png", x: 3, y: 30, size: 200, depth: 18, rot: -10 },
         { src: "assets/sprites/yk-spirit.png", x: 41, y: 72, size: 90, depth: 50, rot: 12 },
         { src: "assets/sprites/yk-mage.png", x: 30, y: 46, size: 190, depth: 30, rot: 4 },
@@ -63,7 +63,7 @@ window.SITE = {
         },
       ],
       sprites: [
-        { src: "assets/sprites/pe-shark.png", x: 74, y: 16, size: 240, depth: 24, rot: 8 },
+        { src: "assets/sprites/pe-shark.png", x: 86, y: 40, size: 240, depth: 24, rot: 8 },
         { src: "assets/sprites/pe-dolphin.png", x: 54, y: 30, size: 190, depth: 42, rot: -12 },
         { src: "assets/sprites/pe-dolphin-2.png", x: 86, y: 52, size: 170, depth: 34, rot: 14 },
         { src: "assets/sprites/pe-fisher.png", x: 60, y: 70, size: 130, depth: 48, rot: -6 },
