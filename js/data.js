@@ -40,7 +40,7 @@ window.SITE = {
       id: "p2",
       label: "Joueur 02",
       pseudo: "FireTalesHy",
-      avatar: "",
+      avatar: "assets/avatars/firetaleshy.jpg",
       role: "Créateur de Pechadophin & Rap Manager",
       games: [
         {
