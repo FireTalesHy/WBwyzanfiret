@@ -12,7 +12,7 @@ window.SITE = {
     {
       id: "p1",
       label: "Joueur 01",
-      pseudo: "FireTalesHy",
+      pseudo: "Wyzan",
       avatar: "",
       role: "Créateur de YokusoTD",
       games: [
@@ -39,7 +39,7 @@ window.SITE = {
     {
       id: "p2",
       label: "Joueur 02",
-      pseudo: "Wyzan",
+      pseudo: "FireTalesHy",
       avatar: "",
       role: "Créateur de Pechadophin & Rap Manager",
       games: [

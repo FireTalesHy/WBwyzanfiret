@@ -1,11 +1,13 @@
 # Deux devs, trois jeux
 
+**▶ Voir le site : https://firetaleshy.github.io/WBwyzanfiret/**
+
 Site vitrine en verre dépoli (glassmorphism) rouge et blanc : l'écran est coupé en deux, avec les jeux de chacun de son côté. Derrière le verre flottent des sprites tirés des jeux eux-mêmes.
 
 | Joueur | Jeux |
 | --- | --- |
-| Joueur 01 | [YokusoTD](https://firetaleshy.github.io/YokusoTD/) |
-| Joueur 02 | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) |
+| Wyzan | [YokusoTD](https://firetaleshy.github.io/YokusoTD/) |
+| FireTalesHy | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) |
 
 ## Lancer en local
 
