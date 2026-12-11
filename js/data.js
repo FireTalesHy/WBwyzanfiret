@@ -13,7 +13,7 @@ window.SITE = {
       id: "p1",
       label: "Joueur 01",
       pseudo: "Wyzan",
-      avatar: "",
+      avatar: "assets/avatars/wyzan.jpg",
       role: "Créateur de YokusoTD",
       games: [
         {
