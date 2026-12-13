@@ -1,0 +1,192 @@
+{
+ "cell": [
+  16,
+  24
+ ],
+ "frames": [
+  "idle",
+  "walkA",
+  "walkB",
+  "sit",
+  "work"
+ ],
+ "dirs": [
+  "down",
+  "up",
+  "left",
+  "right"
+ ],
+ "characters": {
+  "cook0": {
+   "role": "cook"
+  },
+  "waiter0": {
+   "role": "waiter"
+  },
+  "bar0": {
+   "role": "bar"
+  },
+  "cook1": {
+   "role": "cook"
+  },
+  "waiter1": {
+   "role": "waiter"
+  },
+  "bar1": {
+   "role": "bar"
+  },
+  "cook2": {
+   "role": "cook"
+  },
+  "waiter2": {
+   "role": "waiter"
+  },
+  "bar2": {
+   "role": "bar"
+  },
+  "cook3": {
+   "role": "cook"
+  },
+  "waiter3": {
+   "role": "waiter"
+  },
+  "bar3": {
+   "role": "bar"
+  },
+  "client0": {
+   "role": "customer"
+  },
+  "client1": {
+   "role": "customer"
+  },
+  "client2": {
+   "role": "customer"
+  },
+  "client3": {
+   "role": "customer"
+  },
+  "client4": {
+   "role": "customer"
+  },
+  "client5": {
+   "role": "customer"
+  },
+  "client6": {
+   "role": "customer"
+  },
+  "client7": {
+   "role": "customer"
+  },
+  "client8": {
+   "role": "customer"
+  },
+  "client9": {
+   "role": "customer"
+  },
+  "client10": {
+   "role": "customer"
+  },
+  "client11": {
+   "role": "customer"
+  },
+  "client12": {
+   "role": "customer"
+  },
+  "client13": {
+   "role": "customer"
+  },
+  "client14": {
+   "role": "customer"
+  },
+  "client15": {
+   "role": "customer"
+  }
+ },
+ "furniture": {
+  "fourneau": {
+   "w": 16,
+   "h": 26,
+   "frames": 3
+  },
+  "grill": {
+   "w": 16,
+   "h": 26,
+   "frames": 3
+  },
+  "friteuse": {
+   "w": 16,
+   "h": 26,
+   "frames": 3
+  },
+  "four": {
+   "w": 16,
+   "h": 26,
+   "frames": 3
+  },
+  "vapeur": {
+   "w": 16,
+   "h": 26,
+   "frames": 3
+  },
+  "plan": {
+   "w": 16,
+   "h": 26,
+   "frames": 3
+  },
+  "table2": {
+   "w": 16,
+   "h": 18,
+   "frames": 1
+  },
+  "table4": {
+   "w": 32,
+   "h": 18,
+   "frames": 1
+  },
+  "chair_down": {
+   "w": 16,
+   "h": 20,
+   "frames": 1
+  },
+  "chair_up": {
+   "w": 16,
+   "h": 20,
+   "frames": 1
+  },
+  "chair_left": {
+   "w": 16,
+   "h": 20,
+   "frames": 1
+  },
+  "tabouret": {
+   "w": 16,
+   "h": 18,
+   "frames": 1
+  },
+  "plante": {
+   "w": 16,
+   "h": 26,
+   "frames": 1
+  },
+  "lampe": {
+   "w": 16,
+   "h": 34,
+   "frames": 2
+  },
+  "lanterne": {
+   "w": 16,
+   "h": 34,
+   "frames": 2
+  },
+  "aquarium": {
+   "w": 32,
+   "h": 26,
+   "frames": 4
+  },
+  "tableau": {
+   "w": 16,
+   "h": 16,
+   "frames": 3
+  }
+ }
+}

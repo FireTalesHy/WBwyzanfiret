@@ -154,15 +154,16 @@ window.SITE = {
       genre: "Gestion de restaurant",
       dev: "firetaleshy",
       description:
-        "Ouvre ton restaurant de cuisine du monde : invente tes recettes, découvre les douze plats légendaires, monte ton équipe et tiens le service jusqu'à 23 h.",
+        "Ouvre ton restaurant de cuisine du monde : invente tes recettes, monte de niveau et choisis tes cartes d'amélioration, fidélise tes habitués et donne un coup de main en cuisine.",
       story: [
         "Tu reprends un petit restaurant. Dans le labo, tu composes tes plats : base, protéine, technique de cuisson, légumes, sauce et garnitures. Chaque recette reçoit une note, un nom et un prix conseillé.",
-        "Pendant le service, tout se joue en direct : les clients s'installent, les serveurs prennent les commandes, les cuisiniers passent du fourneau au grill. Douze recettes légendaires sont cachées, du pad thaï au bœuf bourguignon.",
+        "Pendant le service, tout se joue en direct, pièce par pièce : la salle, la cuisine, le bar et ton bureau. Les clients parlent, certains deviennent des habitués, et tu peux toi-même couper, retourner, frire ou remuer dans des mini-jeux.",
+        "À chaque niveau, tu choisis une carte parmi trois : commune, rare, épique ou légendaire. Combos, objectifs du jour, clients dorés et coffre du soir : 60 classiques et 12 recettes légendaires attendent d'être découverts.",
       ],
-      facts: ["72 ingrédients, 9 pays", "12 recettes légendaires", "Service en direct", "Plats animés en HD"],
+      facts: ["14 cuisines, 99 ingrédients", "60 classiques et 12 légendes", "31 cartes à collectionner", "Plats en pixel art animés"],
       gif: "assets/games/cookfactory.gif",
       poster: "assets/games/cookfactory-poster.jpg",
-      url: "https://firetaleshy.github.io/CookFactory13/",
+      url: "play/cookfactory/",
       gallery: [
         { src: "assets/sprites/cf-cook.png", name: "Cuisinier" },
         { src: "assets/sprites/cf-waiter.png", name: "Serveuse" },
