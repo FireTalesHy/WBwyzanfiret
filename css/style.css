@@ -180,7 +180,7 @@ h1, h2, h3, p { margin: 0; }
   width: 100%;
   image-rendering: pixelated;
   transform: rotate(var(--rot));
-  filter: drop-shadow(0 24px 22px rgba(60, 10, 20, 0.25));
+  filter: drop-shadow(0 24px 22px rgba(165, 13, 31, 0.28));
   animation: float var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
   opacity: 0;
   transition: opacity 1.4s var(--ease);
