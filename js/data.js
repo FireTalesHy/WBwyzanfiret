@@ -1,6 +1,6 @@
 /*
  * Contenu du site : c'est le seul fichier à modifier pour changer les pseudos,
- * les photos de profil, les jeux, leurs pages ou la FAQ.
+ * les photos de profil, les jeux, leurs pages, les sprites du fond ou la FAQ.
  *
  * players : les devs. `games` liste les identifiants (slug) de leurs jeux.
  *   avatar  : chemin d'une image. Vide ("") = monogramme généré.
@@ -11,9 +11,22 @@
  *   gif      : extrait de gameplay. poster : image légère affichée avant le GIF.
  *   facts    : puces « en bref ».
  *   gallery  : sprites du jeu en couleurs d'origine, affichés sur sa page.
+ *   sprites  : sprites rouges du fond de la page du jeu.
  */
 window.SITE = {
   name: "GameBank",
+  /* sprites rouges qui flottent derrière le verre (accueil et pages sans jeu)
+     x / y en % de l'écran, size en px, depth = force de la parallaxe, rot = inclinaison */
+  background: [
+        { src: "assets/sprites/rouge/yk-samurai.png", x: 5, y: 24, size: 150, depth: 16, rot: -8 },
+        { src: "assets/sprites/rouge/yk-hydra.png", x: 6, y: 80, size: 210, depth: 22, rot: -6 },
+        { src: "assets/sprites/rouge/yk-spirit.png", x: 12, y: 52, size: 70, depth: 40, rot: 10 },
+        { src: "assets/sprites/rouge/pe-shark.png", x: 92, y: 30, size: 200, depth: 24, rot: 8 },
+        { src: "assets/sprites/rouge/pe-dolphin.png", x: 88, y: 70, size: 150, depth: 34, rot: 14 },
+        { src: "assets/sprites/rouge/rm-artist-2.png", x: 95, y: 90, size: 110, depth: 30, rot: 8 },
+        { src: "assets/sprites/rouge/pe-heart.png", x: 84, y: 12, size: 60, depth: 50, rot: 10 },
+  ],
+
   players: [
     {
       id: "wyzan",
@@ -40,6 +53,12 @@ window.SITE = {
   games: [
     {
       slug: "yokusotd",
+      sprites: [
+        { src: "assets/sprites/rouge/yk-hydra.png", x: 6, y: 80, size: 220, depth: 26, rot: -6 },
+        { src: "assets/sprites/rouge/yk-oni-king.png", x: 94, y: 30, size: 150, depth: 38, rot: 8 },
+        { src: "assets/sprites/rouge/yk-samurai.png", x: 5, y: 24, size: 170, depth: 18, rot: -10 },
+        { src: "assets/sprites/rouge/yk-spirit.png", x: 92, y: 84, size: 80, depth: 50, rot: 12 },
+      ],
       title: "YokusoTD",
       subtitle: "La Porte des Oni",
       genre: "Tower defense",
@@ -67,6 +86,12 @@ window.SITE = {
     },
     {
       slug: "pechadophin",
+      sprites: [
+        { src: "assets/sprites/rouge/pe-shark.png", x: 93, y: 74, size: 210, depth: 24, rot: 8 },
+        { src: "assets/sprites/rouge/pe-dolphin.png", x: 6, y: 32, size: 170, depth: 42, rot: -12 },
+        { src: "assets/sprites/rouge/pe-fisher.png", x: 5, y: 82, size: 110, depth: 48, rot: -6 },
+        { src: "assets/sprites/rouge/pe-jelly.png", x: 92, y: 22, size: 110, depth: 56, rot: 6 },
+      ],
       title: "Pechadophin",
       subtitle: "Feel update",
       genre: "Plateformer",
@@ -93,6 +118,12 @@ window.SITE = {
     },
     {
       slug: "rapmanager",
+      sprites: [
+        { src: "assets/sprites/rouge/rm-artist-2.png", x: 6, y: 72, size: 140, depth: 30, rot: 8 },
+        { src: "assets/sprites/rouge/rm-artist-3.png", x: 94, y: 34, size: 130, depth: 40, rot: -10 },
+        { src: "assets/sprites/rouge/rm-artist-5.png", x: 5, y: 24, size: 120, depth: 24, rot: -6 },
+        { src: "assets/sprites/rouge/rm-artist-1.png", x: 93, y: 82, size: 130, depth: 46, rot: 7 },
+      ],
       title: "Rap Manager",
       subtitle: "Saison 2027",
       genre: "Gestion",

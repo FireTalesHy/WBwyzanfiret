@@ -141,7 +141,26 @@ h1, h2, h3, p { margin: 0; }
           mask-image: radial-gradient(75% 75% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
 }
 
-/* animation réutilisée par la page 404 */
+/* sprites rouges des jeux, peu nombreux, sur les bords */
+.sprite {
+  --s: var(--size);
+  position: absolute;
+  width: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  will-change: translate;
+}
+.sprite img {
+  width: 100%;
+  image-rendering: pixelated;
+  transform: rotate(var(--rot));
+  filter: drop-shadow(0 22px 20px rgba(165, 13, 31, 0.25));
+  animation: float var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease);
+}
+.is-ready .sprite img { opacity: 0.9; }
+
+/* flottement des sprites (aussi utilisé par la page 404) */
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(var(--rot)); }
   50% { transform: translateY(-18px) rotate(calc(var(--rot) * -0.4)); }
@@ -860,6 +879,7 @@ kbd {
 @media (hover: none) { .btn--search kbd { display: none; } }
 
 @media (max-width: 960px) {
+  .sprite { --s: calc(var(--size) * 0.55); }
   .dots--a { -webkit-mask-image: radial-gradient(110% 55% at 0% 0%, #000, transparent 100%); mask-image: radial-gradient(110% 55% at 0% 0%, #000, transparent 100%); }
   .dots--b { -webkit-mask-image: radial-gradient(110% 55% at 100% 100%, #000, transparent 100%); mask-image: radial-gradient(110% 55% at 100% 100%, #000, transparent 100%); }
   .ghero, .story, .devs { grid-template-columns: 1fr; }
