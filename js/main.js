@@ -30,6 +30,18 @@
   /* événements pour les extras (succès, mini-jeu) : document reçoit "gb:<type>" */
   const emit = (type, detail) => document.dispatchEvent(new CustomEvent("gb:" + type, { detail }));
   const playerOf = (g) => players.find((p) => p.id === g.dev);
+  // équipe d'un jeu : ceux qui l'ont fait (dev) puis ceux qui ont aidé (aide)
+  const teamOf = (g) => (g.team || [{ id: g.dev, role: "dev" }]).map((t) => ({ ...t, p: players.find((p) => p.id === t.id) })).filter((t) => t.p);
+  const joinNames = (list) => list.length < 2 ? (list[0] || "") : `${list.slice(0, -1).join(", ")} et ${list[list.length - 1]}`;
+  // « Wyzan et FireTalesHy », « FireTalesHy, avec l'aide de sacha9214 »
+  function creditText(g, html) {
+    const t = teamOf(g);
+    const name = (x) => html ? `<b>${esc(x.p.pseudo)}</b>` : x.p.pseudo;
+    const devs = joinNames(t.filter((x) => x.role !== "aide").map(name));
+    const help = joinNames(t.filter((x) => x.role === "aide").map(name));
+    return help ? `${devs}, avec l'aide de ${help}` : devs;
+  }
+  const avatarStack = (g, size) => `<span class="avstack">${teamOf(g).map((x) => `<img src="${esc(x.p.avatar)}" alt="" width="${size}" height="${size}" title="${esc(x.p.pseudo)}">`).join("")}</span>`;
   const gameBySlug = (slug) => games.find((g) => g.slug === slug);
 
   const ICON = {
@@ -360,10 +372,37 @@
     const foot = $(".gcard__foot", bodyEl);
     foot.append(playButton(g, true));
     foot.insertAdjacentHTML("beforeend", `<a class="gcard__more" href="${g.slug}.html">Voir la fiche</a>`);
-    if (p) bodyEl.insertAdjacentHTML("beforeend", `<span class="gcard__dev"><img src="${esc(p.avatar)}" alt="" width="26" height="26">${esc(p.pseudo)}</span>`);
+    if (p) bodyEl.insertAdjacentHTML("beforeend", `<span class="gcard__dev">${avatarStack(g, 26)}<span>${esc(creditText(g, false))}</span></span>`);
     card.append(bodyEl);
     tilt(card);
     return card;
+  }
+
+  // grande scène d'un jeu à l'affiche : texte, bouton Jouer, extrait et sprites d'origine autour de l'écran
+  function stage(g, cfg, i) {
+    const s = el("article", `stage stage--${cfg.theme || "oni"}${i % 2 ? " stage--flip" : ""}`);
+    s.setAttribute("aria-labelledby", `stage-${g.slug}`);
+    s.dataset.enter = "";
+    const spots = [[-7, 8, 96, -8], [86, -9, 84, 10], [-5, 74, 74, 6], [90, 70, 64, -12]];
+    s.innerHTML = `
+      <div class="stage__text">
+        <p class="stage__kicker">${esc(cfg.kicker || g.genre)}</p>
+        <h3 class="stage__title" id="stage-${g.slug}" style="--len:${g.title.length}">${esc(g.title)}</h3>
+        <p class="stage__sub">${esc(g.subtitle)}</p>
+        <p class="stage__pitch">${esc(cfg.pitch || g.description)}</p>
+        <ul class="stage__facts">${g.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        <div class="stage__actions"></div>
+        <p class="stage__credit">${avatarStack(g, 30)}<span>Fait par ${creditText(g, true)}</span></p>
+      </div>
+      <div class="stage__media">
+        <div class="stage__screen"></div>
+        ${(cfg.sprites || []).map((src, k) => { const [x, y, size, rot] = spots[k % spots.length]; return `<img class="stage__sprite" src="${esc(src)}" alt="" loading="lazy" style="left:${x}%;top:${y}%;width:${size}px;--rot:${rot}deg;--delay:${-k * 1.3}s">`; }).join("")}
+      </div>`;
+    const actions = $(".stage__actions", s);
+    actions.append(playButton(g));
+    actions.insertAdjacentHTML("beforeend", `<a class="btn stage__more" href="${g.slug}.html">Voir la fiche</a>`);
+    $(".stage__screen", s).append(shot(g, { href: g.url, label: `Jouer à ${g.title} (nouvel onglet)`, mode: reduceMotion ? "lazy" : "now", newTab: true, badge: false }));
+    return s;
   }
 
   function devPanel(p, { compact = false } = {}) {
@@ -380,7 +419,10 @@
     const list = el("ul", "dev__list");
     p.games.map(gameBySlug).filter(Boolean).forEach((g) => {
       const li = el("li");
-      li.innerHTML = `<a href="${g.slug}.html"><img src="${esc(g.poster)}" alt="" loading="lazy" width="112" height="63"><span><b>${esc(g.title)}</b><small>${esc(g.genre)} · ${esc(g.subtitle)}</small></span>${ICON.arrow}</a>`;
+      const mine = teamOf(g).find((x) => x.id === p.id);
+      const others = teamOf(g).filter((x) => x.id !== p.id && x.role !== "aide").map((x) => x.p.pseudo);
+      const part = mine && mine.role === "aide" ? "Coup de main" : others.length ? `Avec ${joinNames(others)}` : "";
+      li.innerHTML = `<a href="${g.slug}.html"><img src="${esc(g.poster)}" alt="" loading="lazy" width="112" height="63"><span><b>${esc(g.title)}</b><small>${esc(g.genre)} · ${esc(g.subtitle)}</small>${part ? `<em class="dev__part">${esc(part)}</em>` : ""}</span>${ICON.arrow}</a>`;
       list.append(li);
     });
     s.append(list);
@@ -407,8 +449,12 @@
         a.setAttribute("aria-label", `Reprendre ${lastGame.title} (nouvel onglet)`);
         $(".hero__cta").prepend(a);
       }
+      const spot = $("#spot-list");
+      if (spot) (SITE.spotlight || []).forEach((cfg, i) => { const g = gameBySlug(cfg.slug); if (g) spot.append(stage(g, cfg, i)); });
+
       const grid = $("#cards");
-      games.forEach((g) => grid.append(gameCard(g)));
+      const featured = new Set((SITE.spotlight || []).map((x) => x.slug));
+      games.forEach((g) => { const c = gameCard(g); if (featured.has(g.slug)) { c.classList.add("gcard--star"); $(".shot", c).insertAdjacentHTML("beforeend", '<span class="star-tag">À l\'affiche</span>'); } grid.append(c); });
 
       const devs = $("#devs-home");
       players.forEach((p) => devs.append(devPanel(p, { compact: true })));
@@ -439,7 +485,7 @@
         tab.setAttribute("role", "tab");
         tab.setAttribute("aria-controls", `panel-${g.slug}`);
         tab.innerHTML = `<span class="tab__thumb"><img src="${esc(g.gallery[0].src)}" alt=""></span>
-          <span><span class="tab__name">${esc(g.title)}</span><span class="tab__meta">${esc(g.genre)} · ${esc(p.pseudo)}</span></span>`;
+          <span><span class="tab__name">${esc(g.title)}</span><span class="tab__meta">${esc(g.genre)} · ${esc(joinNames(teamOf(g).filter((x) => x.role !== "aide").map((x) => x.p.pseudo)))}</span></span>`;
         tabs.append(tab);
         buttons.push(tab);
 
@@ -517,7 +563,7 @@
           <p class="ghero__sub">${esc(g.subtitle)}</p>
           <p class="ghero__desc">${esc(g.description)}</p>
           <div class="ghero__actions"></div>
-          ${p ? `<a class="devchip glass" href="devs.html#${p.id}"><img src="${esc(p.avatar)}" alt="" width="32" height="32"><span>Créé par <b>${esc(p.pseudo)}</b></span></a>` : ""}
+          ${p ? `<a class="devchip glass" href="devs.html#${p.id}">${avatarStack(g, 32)}<span>Créé par ${creditText(g, true)}</span></a>` : ""}
         </div>
         <div class="ghero__media"></div>`;
       // titres longs : on réduit la taille pour ne jamais couper le mot
@@ -616,10 +662,10 @@
   /* ---------- recherche rapide (Ctrl/Cmd + K ou /) ---------- */
   function buildPalette() {
     const items = [
-      ...games.map((g) => ({ label: g.title, hint: `Fiche du jeu · ${g.genre}`, href: `${g.slug}.html`, keys: `${g.subtitle} ${g.genre} ${playerOf(g).pseudo}` })),
+      ...games.map((g) => ({ label: g.title, hint: `Fiche du jeu · ${g.genre}`, href: `${g.slug}.html`, keys: `${g.subtitle} ${g.genre} ${teamOf(g).map((x) => x.p.pseudo).join(" ")}` })),
       ...games.map((g) => ({ label: `Jouer à ${g.title}`, hint: "Nouvel onglet", href: g.url, ext: true, play: g.slug, keys: `${g.genre} lancer` })),
       ...NAV.map((n) => ({ label: n.label, hint: "Page", href: n.href, keys: "" })),
-      ...players.map((p) => ({ label: p.pseudo, hint: "Dev", href: `devs.html#${p.id}`, keys: p.role })),
+      ...players.map((p) => ({ label: p.pseudo, hint: p.helper ? "Coup de main" : "Dev", href: `devs.html#${p.id}`, keys: p.role })),
       ...players.filter((p) => p.youtube).map((p) => ({ label: `YouTube de ${p.pseudo}`, hint: "Chaîne YouTube", href: p.youtube, ext: true, keys: "video chaine" })),
     ];
     const dlg = el("dialog", "palette");

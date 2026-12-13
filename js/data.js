@@ -2,11 +2,12 @@
  * Contenu du site : c'est le seul fichier à modifier pour changer les pseudos,
  * les photos de profil, les jeux, leurs pages, les sprites du fond ou la FAQ.
  *
- * players : les devs. `games` liste les identifiants (slug) de leurs jeux.
+ * players : les devs et ceux qui ont donné un coup de main. `games` liste les jeux (slug) auxquels ils ont participé.
  *   avatar  : chemin d'une image. Vide ("") = monogramme généré.
  *   github  : lien du profil GitHub, youtube : lien de la chaîne (vide = rien affiché).
  *
  * games : une entrée = une carte sur l'accueil + une page `<slug>.html`.
+ *   dev      : le dev principal. team : toute l'équipe, role "dev" (a fait le jeu) ou "aide" (coup de main).
  *   url      : lien du bouton Jouer.
  *   gif      : extrait de gameplay. poster : image légère affichée avant le GIF.
  *   facts    : puces « en bref ».
@@ -27,26 +28,55 @@ window.SITE = {
         { src: "assets/sprites/rouge/pe-heart.png", x: 84, y: 12, size: 60, depth: 50, rot: 10 },
   ],
 
+  /* jeux mis en avant en haut de l'accueil (section « À l'affiche ») */
+  spotlight: [
+    {
+      slug: "yokusotd",
+      theme: "oni",
+      kicker: "Tower defense · Japon médiéval",
+      pitch: "Les Oni descendent de la montagne. Pose tes cinq héros sur la carte, fais-les évoluer et tiens la porte du sanctuaire, vague après vague.",
+      sprites: ["assets/sprites/yk-oni-king.png", "assets/sprites/yk-samurai.png", "assets/sprites/yk-mage.png", "assets/sprites/yk-spirit.png"],
+    },
+    {
+      slug: "pechadophin",
+      theme: "sea",
+      kicker: "Plateformer · Duels en ligne",
+      pitch: "Les dauphins ont pris le pouvoir et le pêcheur a perdu son pantalon. Six mondes générés à chaque partie, des boss, et des duels contre d'autres joueurs.",
+      sprites: ["assets/sprites/pe-dolphin.png", "assets/sprites/pe-fisher.png", "assets/sprites/pe-shark.png", "assets/sprites/pe-jelly.png"],
+    },
+  ],
+
   players: [
     {
       id: "wyzan",
       pseudo: "Wyzan",
       avatar: "assets/avatars/wyzan.jpg",
-      role: "Créateur de YokusoTD",
-      bio: "Pixel art, shaders et tower defense : Wyzan construit la Porte des Oni, sa carte, ses héros et ses vagues.",
+      role: "Co-créateur de YokusoTD",
+      bio: "Pixel art, shaders et tower defense : Wyzan a fait la Porte des Oni avec FireTalesHy, et donne un coup de main sur Rap Manager.",
       github: "",
       youtube: "",
-      games: ["yokusotd"],
+      games: ["yokusotd", "rapmanager"],
     },
     {
       id: "firetaleshy",
       pseudo: "FireTalesHy",
       avatar: "assets/avatars/firetaleshy.jpg",
-      role: "Créateur de Pechadophin, Rap Manager & CookFactory",
+      role: "Pechadophin, Rap Manager, CookFactory & YokusoTD",
       bio: "Des dauphins qui prennent le pouvoir, un label de rap à faire grimper au classement, un restaurant de cuisine du monde : FireTalesHy mélange plateforme et gestion.",
       github: "https://github.com/FireTalesHy",
       youtube: "https://www.youtube.com/@firetaleshioff",
-      games: ["pechadophin", "rapmanager", "cookfactory"],
+      games: ["yokusotd", "pechadophin", "rapmanager", "cookfactory"],
+    },
+    {
+      id: "sacha9214",
+      pseudo: "sacha9214",
+      avatar: "assets/avatars/sacha9214.jpg",
+      role: "Coup de main sur Pechadophin",
+      bio: "sacha9214 a aidé FireTalesHy à faire Pechadophin.",
+      github: "",
+      youtube: "",
+      helper: true,
+      games: ["pechadophin"],
     },
   ],
 
@@ -63,6 +93,7 @@ window.SITE = {
       subtitle: "La Porte des Oni",
       genre: "Tower defense",
       dev: "wyzan",
+      team: [{ id: "wyzan", role: "dev" }, { id: "firetaleshy", role: "dev" }],
       description:
         "Des hordes d'Oni descendent de la montagne vers les sanctuaires. Pose tes cinq héros où tu veux et tiens la porte.",
       story: [
@@ -121,6 +152,7 @@ window.SITE = {
       subtitle: "Feel update",
       genre: "Plateformer",
       dev: "firetaleshy",
+      team: [{ id: "firetaleshy", role: "dev" }, { id: "sacha9214", role: "aide" }],
       description:
         "Les dauphins ont pris le pouvoir et le pêcheur a perdu son pantalon. Six mondes générés à chaque partie, des boss et des duels en ligne.",
       story: [
@@ -177,6 +209,7 @@ window.SITE = {
       subtitle: "Saison 2027",
       genre: "Gestion",
       dev: "firetaleshy",
+      team: [{ id: "firetaleshy", role: "dev" }, { id: "wyzan", role: "aide" }],
       description:
         "Dirige un label de rap français : signe des artistes, sors singles et albums, et emmène ton rappeur au N°1 du classement live.",
       story: [
@@ -227,6 +260,7 @@ window.SITE = {
       subtitle: "Cuisine du monde",
       genre: "Gestion de restaurant",
       dev: "firetaleshy",
+      team: [{ id: "firetaleshy", role: "dev" }],
       description:
         "Ouvre ton restaurant de cuisine du monde : invente tes recettes, monte de niveau et choisis tes cartes d'amélioration, fidélise tes habitués et donne un coup de main en cuisine.",
       story: [
@@ -309,7 +343,7 @@ window.SITE = {
     },
     {
       q: "Qui a fait quoi ?",
-      a: "Wyzan a créé YokusoTD. FireTalesHy a créé Pechadophin, Rap Manager et CookFactory.",
+      a: "YokusoTD a été fait par Wyzan et FireTalesHy. Pechadophin est de FireTalesHy, avec l'aide de sacha9214. Rap Manager est de FireTalesHy, avec l'aide de Wyzan. CookFactory est de FireTalesHy.",
     },
   ],
 };
