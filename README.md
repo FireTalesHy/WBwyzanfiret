@@ -2,7 +2,7 @@
 
 **▶ Voir le site : https://firetaleshy.github.io/WBwyzanfiret/**
 
-Site multi-pages en verre dépoli (glassmorphism) rouge et blanc, avec des sprites pixel art qui flottent derrière le verre. Statique : HTML, CSS et JS, aucune dépendance.
+Site multi-pages en verre dépoli (glassmorphism) rouge et blanc, avec les vrais sprites des jeux qui flottent derrière le verre. Statique : HTML, CSS et JS, aucune dépendance.
 
 | Page | Fichier | Contenu |
 | --- | --- | --- |
@@ -57,7 +57,8 @@ js/data.js              contenu : devs, jeux, FAQ
 js/main.js              navigation, rendu des pages, effets (parallaxe, reflets, inclinaison)
 assets/games/*.gif      extraits de gameplay
 assets/games/*-poster.jpg  affiches légères affichées avant le GIF
-assets/sprites/*.png    sprites des jeux recolorés en rouge et blanc
+assets/sprites/*.png    sprites des jeux, couleurs d'origine (tirés des jeux eux-mêmes)
+assets/sprites/rouge/   anciennes versions recolorées en rouge
 assets/favicon.svg      icône du site
 manifest.webmanifest    installation sur l'écran d'accueil
 sitemap.xml, robots.txt référencement

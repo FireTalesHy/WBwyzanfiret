@@ -112,7 +112,6 @@ window.SITE = {
       gallery: [
         { src: "assets/sprites/pe-fisher.png", name: "Pêcheur" },
         { src: "assets/sprites/pe-dolphin.png", name: "Dauphin" },
-        { src: "assets/sprites/pe-dolphin-2.png", name: "Dauphin en vol" },
         { src: "assets/sprites/pe-shark.png", name: "Requin" },
         { src: "assets/sprites/pe-jelly.png", name: "Méduse" },
         { src: "assets/sprites/pe-ghost.png", name: "Fantôme" },
