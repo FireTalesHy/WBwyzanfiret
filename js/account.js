@@ -6,7 +6,7 @@
 (() => {
   "use strict";
   // Adresse du site sur Vercel (là où tournent les fonctions /api). À ajuster si le projet a un autre nom.
-  const VERCEL_URL = "https://wbwyzanfiret.vercel.app";
+  const VERCEL_URL = "https://gamebank-gamma.vercel.app";
   const API = /\.github\.io$/.test(location.hostname) || location.protocol === "file:" ? VERCEL_URL : "";
   const KEY = "gb-session";
   const $ = (s, r = document) => r.querySelector(s);

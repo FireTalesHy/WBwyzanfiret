@@ -6,7 +6,7 @@ function allowed(origin) {
   const extra = (process.env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
   if ([...DEFAULT_ORIGINS, ...extra].includes(origin)) return true;
   // le site lui-même sur Vercel (production et prévisualisations)
-  return /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin) && /wbwyzanfiret/i.test(origin);
+  return /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin) && /(gamebank|wbwyzanfiret)/i.test(origin);
 }
 
 function cors(req, res) {

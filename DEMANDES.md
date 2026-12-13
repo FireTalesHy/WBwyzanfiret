@@ -23,13 +23,13 @@ Redéploie ensuite le projet (Deployments → … → Redeploy) pour que les var
 Sur console.cloud.google.com → **API et services** → **Identifiants** → **Créer des identifiants** →
 **ID client OAuth** → type **Application Web**. Dans **Origines JavaScript autorisées**, ajoute :
 - `https://firetaleshy.github.io`
-- l'adresse du site sur Vercel (par exemple `https://wbwyzanfiret.vercel.app`)
+- l'adresse du site sur Vercel (par exemple `https://gamebank-gamma.vercel.app`)
 
 Copie l'**ID client** (il finit par `.apps.googleusercontent.com`) dans `GOOGLE_CLIENT_ID`. Ce n'est pas un secret.
 
 ## 4. L'adresse Vercel du site
 `js/account.js` appelle les fonctions à l'adresse `VERCEL_URL` quand le site est ouvert depuis GitHub Pages.
-Elle vaut `https://wbwyzanfiret.vercel.app` : si ton projet a une autre adresse sur Vercel, change cette ligne.
+Elle vaut `https://gamebank-gamma.vercel.app` : si ton projet a une autre adresse sur Vercel, change cette ligne.
 
 ## Qui voit quoi
 - **Tout le monde** peut envoyer une demande (5 par heure et par connexion, avec un piège à robots).
