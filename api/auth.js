@@ -25,9 +25,12 @@ module.exports = handler(async (req, res) => {
     // une adresse de l'équipe ne peut créer son compte qu'avec le code host
     let host = false;
     if (A.adminEmails().has(email)) {
+      // au plus 20 codes faux par jour, toutes connexions confondues : impossible de deviner le code en essayant
+      const fails = Number((await kv.cmd("GET", "rl:hostfail")) || 0);
+      if (fails >= 20) throw fail(429, "Trop d'essais de code host aujourd'hui. Réessaie demain.");
       const ok = A.checkHostCode(b.hostCode);
       if (ok === null) throw fail(403, "Les comptes de l'équipe ne sont pas encore ouverts (HOST_CODE manquant sur Vercel).");
-      if (!ok) throw fail(403, "Cette adresse est réservée à l'équipe : indique le code host.");
+      if (!ok) { await kv.tooMany("rl:hostfail", 20, 86400); throw fail(403, "Cette adresse est réservée à l'équipe : indique le code host."); }
       host = true;
     }
     if (await kv.getJSON(`user:${email}`)) throw fail(409, "Un compte existe déjà avec cette adresse. Connecte-toi.");
