@@ -28,6 +28,18 @@ L'accueil propose aussi **Reprendre** le dernier jeu lancé (mémorisé dans le 
 | Wyzan | [YokusoTD](https://firetaleshy.github.io/YokusoTD/) |
 | FireTalesHy | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) |
 
+## Statistiques de visite (Vercel Web Analytics)
+
+Chaque page contient le script de Vercel Web Analytics. Il ne se charge que quand le site est servi par Vercel : sur GitHub Pages et en local, il ne fait rien.
+
+Pour l'activer :
+
+1. Sur [vercel.com/new](https://vercel.com/new), importer le dépôt `FireTalesHy/WBwyzanfiret` (aucun réglage : pas de framework, pas de commande de build).
+2. Dans le projet Vercel, ouvrir **Analytics** et cliquer sur **Enable**.
+3. Redéployer une fois (onglet Deployments, « Redeploy »). Les visites apparaissent ensuite dans Analytics.
+
+Seules les visites sur l'adresse Vercel (ou un domaine branché sur Vercel) sont comptées, pas celles de GitHub Pages.
+
 ## Lancer en local
 
 ```bash
@@ -68,4 +80,5 @@ assets/sprites/rouge/   versions recolorées en rouge (sprites du fond, 404)
 assets/favicon.svg      icône du site
 manifest.webmanifest    installation sur l'écran d'accueil
 sitemap.xml, robots.txt référencement
+vercel.json             réglages d'hébergement Vercel
 ```
