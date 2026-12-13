@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demandes · GameBank</title>
+  <meta name="description" content="Une idée, un bug, une question sur un jeu de GameBank ? Envoie ta demande à l'équipe et suis notre réponse.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GameBank">
+  <meta property="og:title" content="Demandes · GameBank">
+  <meta property="og:description" content="Une idée, un bug, une question sur un jeu de GameBank ? Envoie ta demande à l'équipe et suis notre réponse.">
+  <meta property="og:url" content="https://firetaleshy.github.io/WBwyzanfiret/demandes.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Vercel Web Analytics -->
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</head>
+<body data-page="requests">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header id="site-nav"></header>
+  <main id="main">
+    <div class="page stack">
+      <section aria-labelledby="page-title">
+        <div class="section-head section-head--page glass lit" data-enter>
+          <h1 id="page-title">Demandes</h1>
+          <p>Une idée de fonctionnalité, un bug, une question sur un jeu ? Écris-nous : l'équipe lit tout.</p>
+        </div>
+      </section>
+
+      <section class="req-wrap glass lit" aria-labelledby="form-title" data-enter>
+        <h2 id="form-title">Envoyer une demande</h2>
+        <p class="req-who" id="req-who"></p>
+        <form id="req-form" class="req-form" novalidate>
+          <div class="req-row">
+            <label>Jeu concerné<select id="req-game" name="game" required></select></label>
+            <fieldset class="req-types"><legend>Type</legend>
+              <label><input type="radio" name="type" value="idee"><span>Idée</span></label>
+              <label><input type="radio" name="type" value="bug"><span>Bug</span></label>
+              <label><input type="radio" name="type" value="question"><span>Question</span></label>
+              <label><input type="radio" name="type" value="autre"><span>Autre</span></label>
+            </fieldset>
+          </div>
+          <label>Titre<input name="title" maxlength="100" required placeholder="En une phrase : de quoi s'agit-il ?"></label>
+          <label>Ta demande<textarea id="req-message" name="message" rows="6" maxlength="2000" required placeholder="Décris ton idée, ou ce qui s'est passé : sur quel écran, à quel moment, sur quel appareil."></textarea><small id="req-count"></small></label>
+          <label id="req-contact-wrap">Ton e-mail, si tu veux une réponse <small>(facultatif)</small><input name="contact" type="email" autocomplete="email" maxlength="120"></label>
+          <label class="req-hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
+          <p id="req-status" class="req-status" role="status" hidden></p>
+          <button class="btn btn--ink" type="submit">Envoyer la demande</button>
+        </form>
+      </section>
+
+      <section id="mine" class="req-wrap glass lit" aria-labelledby="mine-title" hidden>
+        <h2 id="mine-title">Mes demandes</h2>
+        <div id="mine-list" class="req-list"></div>
+      </section>
+
+      <section id="host" class="req-wrap glass lit" aria-labelledby="host-title" hidden>
+        <h2 id="host-title">Demandes des joueurs</h2>
+        <p class="muted">Espace réservé aux hosts de GameBank.</p>
+        <div class="req-counts" id="host-counts"></div>
+        <div class="req-filters">
+          <label>Statut<select id="f-status"><option value="actives">À traiter</option><option value="toutes">Toutes</option><option value="nouvelle">Nouvelles</option><option value="en_cours">En cours</option><option value="faite">Faites</option><option value="refusee">Refusées</option></select></label>
+          <label>Jeu<select id="f-game"></select></label>
+          <label class="grow">Rechercher<input id="f-q" type="search" placeholder="Titre, message, joueur…"></label>
+          <button class="btn glass" type="button" id="f-refresh">Actualiser</button>
+        </div>
+        <div id="host-list" class="req-list"></div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/requests.js"></script>
+</body>
+</html>

@@ -113,6 +113,7 @@
     { id: "games", href: "jeux.html", label: "Jeux" },
     { id: "devs", href: "devs.html", label: "Devs" },
     { id: "help", href: "aide.html", label: "Aide" },
+    { id: "requests", href: "demandes.html", label: "Demandes" },
   ];
 
   function buildNav() {
