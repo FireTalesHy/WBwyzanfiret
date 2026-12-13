@@ -69,6 +69,7 @@
     m.setAttribute("role", "menu");
     m.innerHTML = `<p class="acct-menu__who"><b>${esc(user.name)}</b><span>${esc(user.email)}</span>${user.admin ? '<em class="acct-host">Host</em>' : ""}</p>
       <a role="menuitem" href="demandes.html">${user.admin ? "Demandes des joueurs" : "Mes demandes"}</a>
+      ${user.admin ? '<a role="menuitem" href="activite.html">Activité du site</a>' : ""}
       <button role="menuitem" type="button" data-logout>Se déconnecter</button>`;
     document.body.append(m);
     const r = anchor.getBoundingClientRect();
@@ -149,7 +150,42 @@
     onChange: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
     openLogin, logout, toast, getConfig,
   };
+  /* ---------- activité du site (anonyme) ----------
+     Un identifiant tiré au hasard, gardé dans ce navigateur : ni nom, ni e-mail, ni adresse IP.
+     Rien n'est envoyé si le navigateur demande de ne pas être suivi. */
+  function visitorId() {
+    try {
+      let v = localStorage.getItem("gb-vid");
+      if (!v) { v = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join(""); localStorage.setItem("gb-vid", v); }
+      return v;
+    } catch { return ""; }
+  }
+  function beacon(data) {
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || location.protocol === "file:") return;
+    const v = visitorId();
+    if (!v) return;
+    const payload = JSON.stringify({ ...data, v });
+    const url = API + "/api/stats";
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }))) return;
+    } catch { /* on tente fetch */ }
+    fetch(url, { method: "POST", body: payload, headers: { "Content-Type": "text/plain" }, keepalive: true, mode: "no-cors" }).catch(() => {});
+  }
+  function trackView() {
+    let ref = "";
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch { /* rien */ }
+    beacon({ t: "view", p: location.pathname, r: ref, m: matchMedia("(pointer: coarse)").matches ? 1 : 0 });
+  }
+  // un clic sur « Jouer » vers un jeu compte comme une partie lancée
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !window.SITE || !Array.isArray(window.SITE.games)) return;
+    const href = a.href;
+    const g = window.SITE.games.find((x) => x.url && href.startsWith(new URL(x.url, location.href).href));
+    if (g) beacon({ t: "play", g: g.slug || g.id });
+  }, true);
+
   // la barre de navigation est construite par main.js : on attend qu'elle existe
-  const ready = () => { renderButton(); refresh(); };
+  const ready = () => { renderButton(); refresh(); trackView(); };
   if ($(".nav__actions")) ready(); else document.addEventListener("DOMContentLoaded", ready);
 })();

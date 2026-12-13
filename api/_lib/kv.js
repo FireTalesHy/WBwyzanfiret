@@ -19,7 +19,7 @@ async function call(path, body) {
 }
 // Toutes les clés de GameBank sont préfixées par « gb: » : la base est partagée avec d'autres projets.
 const PREFIX = "gb:";
-const ALL_KEYS = new Set(["MGET", "DEL", "EXISTS"]);
+const ALL_KEYS = new Set(["MGET", "DEL", "EXISTS", "PFCOUNT"]);
 function scoped(args) {
   const [c, ...rest] = args;
   const name = String(c).toUpperCase();

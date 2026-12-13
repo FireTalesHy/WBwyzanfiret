@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activité du site · GameBank</title>
+  <meta name="description" content="Activité du site GameBank, réservée à l'équipe.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GameBank">
+  <meta property="og:title" content="Activité du site · GameBank">
+  <meta property="og:description" content="Activité du site GameBank, réservée à l'équipe.">
+  <meta property="og:url" content="https://firetaleshy.github.io/WBwyzanfiret/activite.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Vercel Web Analytics -->
+  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+</head>
+<body data-page="activity">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header id="site-nav"></header>
+  <main id="main">
+    <div class="page stack">
+      <section aria-labelledby="page-title">
+        <div class="section-head section-head--page glass lit" data-enter>
+          <h1 id="page-title">Activité</h1>
+          <p>Qui passe sur GameBank, ce qu'on y regarde et à quoi on joue. Les visites sont comptées sans nom ni adresse IP.</p>
+        </div>
+      </section>
+
+      <section id="act-locked" class="req-wrap glass lit" aria-live="polite">
+        <h2>Réservé aux hosts</h2>
+        <p class="muted" id="act-locked-msg">Connecte-toi avec un compte de l'équipe pour voir l'activité du site.</p>
+        <div><button class="btn btn--ink" type="button" id="act-login">Se connecter</button></div>
+      </section>
+
+      <div id="act" class="act stack" hidden>
+        <div class="act-bar glass lit">
+          <div class="act-range" role="group" aria-label="Période">
+            <button type="button" data-days="7">7 jours</button>
+            <button type="button" data-days="30" aria-pressed="true">30 jours</button>
+            <button type="button" data-days="90">90 jours</button>
+          </div>
+          <p class="act-updated" id="act-updated"></p>
+          <button class="btn glass" type="button" id="act-refresh">Actualiser</button>
+        </div>
+
+        <section class="act-tiles" id="act-tiles" aria-label="Chiffres clés"></section>
+
+        <section class="act-card glass lit" aria-labelledby="act-days-title">
+          <div class="act-card__head">
+            <h2 id="act-days-title">Jour par jour</h2>
+            <ul class="act-legend" aria-label="Légende">
+              <li><i class="sw sw--views"></i>Pages vues</li>
+              <li><i class="sw sw--visitors"></i>Visiteurs</li>
+            </ul>
+          </div>
+          <div class="act-chart" id="act-chart"></div>
+          <details class="act-table"><summary>Voir les chiffres</summary><div id="act-table"></div></details>
+        </section>
+
+        <div class="act-grid">
+          <section class="act-card glass lit" aria-labelledby="t-pages"><h2 id="t-pages">Pages les plus vues</h2><div id="act-pages"></div></section>
+          <section class="act-card glass lit" aria-labelledby="t-games"><h2 id="t-games">Jeux lancés</h2><div id="act-games"></div></section>
+          <section class="act-card glass lit" aria-labelledby="t-refs"><h2 id="t-refs">D'où viennent les visiteurs</h2><div id="act-refs"></div></section>
+          <section class="act-card glass lit" aria-labelledby="t-dev"><h2 id="t-dev">Appareils</h2><div id="act-dev"></div></section>
+        </div>
+
+        <section class="act-card glass lit" aria-labelledby="t-hours">
+          <h2 id="t-hours">À quelle heure on vient</h2>
+          <p class="muted">Pages vues par heure, heure de Paris, sur la période.</p>
+          <div class="act-hours" id="act-hours"></div>
+        </section>
+
+        <section class="act-card glass lit" aria-labelledby="t-seen">
+          <h2 id="t-seen">Comptes vus récemment</h2>
+          <div id="act-seen"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/activity.js"></script>
+</body>
+</html>

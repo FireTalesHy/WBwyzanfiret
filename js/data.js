@@ -288,6 +288,10 @@ window.SITE = {
       a: "Sur la page de chaque jeu, la section « Aide aux joueurs » réunit des conseils pour bien débuter, pour la partie en cours et pour aller plus loin.",
     },
     {
+      q: "Est-ce que GameBank suit ce que je fais sur le site ?",
+      a: "Le site compte les pages vues et les jeux lancés pour savoir ce qui plaît, sans ton nom, ton e-mail ni ton adresse IP : ton navigateur garde seulement un numéro tiré au hasard. Si ton navigateur demande de ne pas être suivi, rien n'est compté. Si tu as un compte, l'équipe voit la date de ta dernière visite.",
+    },
+    {
       q: "Faut-il installer quelque chose ?",
       a: "Non. Tous les jeux se lancent directement dans le navigateur : le bouton Jouer ouvre le jeu dans un nouvel onglet.",
     },

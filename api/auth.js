@@ -9,6 +9,9 @@ module.exports = handler(async (req, res) => {
   if (req.method === "GET") {
     const s = A.session(req);
     if (!s) return send(res, 200, { user: null });
+    // dernière visite du compte (pour la page Activité des hosts) ; sans effet si la base est absente
+    const now = String(Date.now());
+    await kv.pipe([["ZADD", "seen", now, s.email], ["ZADD", "users", "NX", now, s.email]]).catch(() => {});
     return send(res, 200, { user: { email: s.email, name: s.name, provider: s.provider, admin: A.isAdmin(s) } });
   }
   if (req.method !== "POST") throw fail(405, "Méthode non prise en charge.");
@@ -37,6 +40,7 @@ module.exports = handler(async (req, res) => {
     const { salt, hash } = A.hashPassword(password);
     const u = { email, name, salt, hash, provider: "password", host, created: Date.now() };
     await kv.setJSON(`user:${email}`, u);
+    await kv.pipe([["ZADD", "users", String(u.created), email], ["ZADD", "seen", String(u.created), email]]);
     const s = { email, name, provider: "password", host };
     return send(res, 201, { token: A.sign(s), user: publicUser(u, s) });
   }
@@ -47,6 +51,7 @@ module.exports = handler(async (req, res) => {
     if (await kv.tooMany(`rl:login:${ip(req)}:${email}`, 8, 900)) throw fail(429, "Trop d'essais. Attends un quart d'heure.");
     const u = await kv.getJSON(`user:${email}`);
     if (!u || !u.hash || !A.checkPassword(password, u.salt, u.hash)) throw fail(401, "E-mail ou mot de passe incorrect.");
+    await kv.pipe([["ZADD", "seen", String(Date.now()), email], ["ZADD", "users", "NX", String(u.created || Date.now()), email]]);
     const s = { email, name: u.name, provider: "password", host: !!u.host };
     return send(res, 200, { token: A.sign(s), user: publicUser(u, s) });
   }
