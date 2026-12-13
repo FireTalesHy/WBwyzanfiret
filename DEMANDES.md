@@ -13,7 +13,7 @@ Projet → **Settings** → **Environment Variables** :
 
 | Nom | Valeur |
 |---|---|
-| `AUTH_SECRET` | une longue phrase aléatoire (40 caractères ou plus), gardée secrète |
+| `AUTH_SECRET` | facultatif : sans lui, la clé des sessions est tirée du jeton de la base |
 | `ADMIN_EMAILS` | les adresses « host » en plus de fouyutab@gmail.com, séparées par des virgules |
 | `GOOGLE_CLIENT_ID` | l'identifiant client OAuth Google (étape 3) |
 

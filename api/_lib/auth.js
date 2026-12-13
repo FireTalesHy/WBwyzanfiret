@@ -9,8 +9,13 @@ function adminEmails() {
   return new Set([...BUILTIN_ADMINS, ...env]);
 }
 function secret() {
-  const s = process.env.AUTH_SECRET;
-  if (!s || s.length < 24) throw fail(503, "La connexion n'est pas encore configurée sur Vercel (AUTH_SECRET).");
+  // AUTH_SECRET est facultatif : sinon la clé est dérivée du jeton de la base (déjà secret, posé par Vercel).
+  let s = process.env.AUTH_SECRET;
+  if (!s || s.length < 24) {
+    const t = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+    if (!t) throw fail(503, "La connexion n'est pas encore configurée sur Vercel.");
+    s = crypto.createHash("sha256").update("gamebank-session:" + t).digest("hex");
+  }
   return s;
 }
 const b64 = (buf) => Buffer.from(buf).toString("base64url");
