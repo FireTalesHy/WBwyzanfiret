@@ -27,6 +27,8 @@
   };
   const isTyping = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  /* événements pour les extras (succès, mini-jeu) : document reçoit "gb:<type>" */
+  const emit = (type, detail) => document.dispatchEvent(new CustomEvent("gb:" + type, { detail }));
   const playerOf = (g) => players.find((p) => p.id === g.dev);
   const gameBySlug = (slug) => games.find((g) => g.slug === slug);
 
@@ -169,6 +171,7 @@
     let busy = false;
     btn.addEventListener("click", () => {
       if (busy) return;
+      emit("random");
       const pool = games.filter((g) => !(page === "game" && g.slug === body.dataset.game));
       const pick = pool[Math.floor(Math.random() * pool.length)];
       if (reduceMotion) { location.href = `${pick.slug}.html`; return; }
@@ -553,6 +556,7 @@
           b.classList.remove("is-pop");
           void b.offsetWidth;
           b.classList.add("is-pop");
+          emit("sprite", s.name);
         });
         li.append(b);
         ul.append(li);
@@ -583,6 +587,7 @@
       /* un seul volet ouvert à la fois */
       faq.addEventListener("toggle", (e) => {
         if (!e.target.open) return;
+        emit("faq");
         $$("details", faq).forEach((d) => { if (d !== e.target) d.open = false; });
       }, true);
     },
@@ -592,7 +597,7 @@
   function wirePlayed() {
     document.addEventListener("click", (e) => {
       const a = e.target.closest && e.target.closest("a[data-play]");
-      if (a) store.set("gb:last", { slug: a.dataset.play, t: Date.now() });
+      if (a) { store.set("gb:last", { slug: a.dataset.play, t: Date.now() }); emit("play", a.dataset.play); }
     });
   }
 
@@ -643,6 +648,7 @@
       render();
       dlg.showModal();
       input.focus();
+      emit("search");
     };
 
     input.addEventListener("input", render);
@@ -709,6 +715,7 @@
 
   function spriteRain() {
     toast("Code secret trouvé");
+    emit("secret");
     if (reduceMotion || $(".rain")) return;
     const pool = games.flatMap((g) => g.gallery.map((s) => s.src));
     const layer = el("div", "rain");
@@ -747,5 +754,6 @@
   if (pages[page]) pages[page]();
   $$("[data-enter]").forEach((n, i) => n.style.setProperty("--i", i));
 
+  window.GB = { SITE, store, toast, el, esc, $, $$, emit, reduceMotion, page, gameBySlug };
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("is-ready")));
 })();

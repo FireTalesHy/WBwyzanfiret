@@ -17,6 +17,10 @@ Dans la barre du haut :
 - **Rechercher** (ou `Ctrl K` / `⌘ K` / `/`) : trouver un jeu, une page ou un dev au clavier.
 - **Jeu au hasard** : ouvre la fiche d'un jeu tiré au sort.
 
+Extras façon jeu vidéo :
+- **Succès et niveau** : 12 succès à débloquer en explorant le site (100 XP chacun, un niveau tous les 300 XP). Le badge de niveau dans la barre du haut ouvre la liste.
+- **Mini-jeu** sur l'accueil : 30 secondes pour attraper les sprites (doré = 3 points, fantôme rouge = −2). Le record est gardé.
+
 L'accueil propose aussi **Reprendre** le dernier jeu lancé (mémorisé dans le navigateur), et un bouton ramène en haut des pages longues. Un code secret (Konami, ou 5 appuis sur le logo) fait pleuvoir des sprites.
 
 | Dev | Jeux |
@@ -55,6 +59,7 @@ Le menu, les cartes, le pied de page et le jeu au hasard se mettent à jour tout
 *.html                  une page par fichier (structure, titre, description)
 css/style.css           toute la direction artistique
 js/data.js              contenu : devs, jeux, FAQ
+js/extras.js            succès, niveau et mini-jeu
 js/main.js              navigation, rendu des pages, effets (reflets, inclinaison, trame de points, sprites du fond)
 assets/games/*.gif      extraits de gameplay
 assets/games/*-poster.jpg  affiches légères affichées avant le GIF
