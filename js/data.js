@@ -78,6 +78,17 @@ window.SITE = {
       helper: true,
       games: ["pechadophin"],
     },
+    {
+      id: "cocobat",
+      pseudo: "cocobat",
+      avatar: "assets/avatars/cocobat.jpg",
+      role: "Coup de main sur Pechadophin & Rap Manager",
+      bio: "cocobat a aidé FireTalesHy à faire Pechadophin et Rap Manager.",
+      github: "",
+      youtube: "",
+      helper: true,
+      games: ["pechadophin", "rapmanager"],
+    },
   ],
 
   games: [
@@ -152,7 +163,7 @@ window.SITE = {
       subtitle: "Feel update",
       genre: "Plateformer",
       dev: "firetaleshy",
-      team: [{ id: "firetaleshy", role: "dev" }, { id: "sacha9214", role: "aide" }],
+      team: [{ id: "firetaleshy", role: "dev" }, { id: "sacha9214", role: "aide" }, { id: "cocobat", role: "aide" }],
       description:
         "Les dauphins ont pris le pouvoir et le pêcheur a perdu son pantalon. Six mondes générés à chaque partie, des boss et des duels en ligne.",
       story: [
@@ -209,7 +220,7 @@ window.SITE = {
       subtitle: "Saison 2027",
       genre: "Gestion",
       dev: "firetaleshy",
-      team: [{ id: "firetaleshy", role: "dev" }, { id: "wyzan", role: "aide" }],
+      team: [{ id: "firetaleshy", role: "dev" }, { id: "wyzan", role: "aide" }, { id: "cocobat", role: "aide" }],
       description:
         "Dirige un label de rap français : signe des artistes, sors singles et albums, et emmène ton rappeur au N°1 du classement live.",
       story: [
@@ -343,7 +354,7 @@ window.SITE = {
     },
     {
       q: "Qui a fait quoi ?",
-      a: "YokusoTD a été fait par Wyzan et FireTalesHy. Pechadophin est de FireTalesHy, avec l'aide de sacha9214. Rap Manager est de FireTalesHy, avec l'aide de Wyzan. CookFactory est de FireTalesHy.",
+      a: "YokusoTD a été fait par Wyzan et FireTalesHy. Pechadophin est de FireTalesHy, avec l'aide de sacha9214 et cocobat. Rap Manager est de FireTalesHy, avec l'aide de Wyzan et cocobat. CookFactory est de FireTalesHy.",
     },
   ],
 };
