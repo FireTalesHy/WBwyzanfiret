@@ -125,20 +125,20 @@ h1, h2, h3, p { margin: 0; }
 .dots {
   position: absolute;
   inset: -12vh -6vw;
-  background-image: radial-gradient(circle, rgba(239, 34, 52, 0.55) 0 1.4px, transparent 1.9px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(circle, rgba(239, 34, 52, 0.55) 0 2.8px, transparent 3.4px);
+  background-size: 24px 24px;
   will-change: translate;
 }
 .dots--a {
-  -webkit-mask-image: radial-gradient(48% 46% at 4% 6%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
-          mask-image: radial-gradient(48% 46% at 4% 6%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(75% 70% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
+          mask-image: radial-gradient(75% 70% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
 }
 .dots--b {
-  background-image: radial-gradient(circle, rgba(165, 13, 31, 0.5) 0 2px, transparent 2.6px);
-  background-size: 30px 30px;
-  background-position: 11px 11px;
-  -webkit-mask-image: radial-gradient(46% 50% at 97% 94%, #000 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%);
-          mask-image: radial-gradient(46% 50% at 97% 94%, #000 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%);
+  background-image: radial-gradient(circle, rgba(165, 13, 31, 0.5) 0 4px, transparent 4.7px);
+  background-size: 34px 34px;
+  background-position: 12px 12px;
+  -webkit-mask-image: radial-gradient(75% 75% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+          mask-image: radial-gradient(75% 75% at 100% 100%, #000 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
 }
 
 /* animation réutilisée par la page 404 */
@@ -860,8 +860,8 @@ kbd {
 @media (hover: none) { .btn--search kbd { display: none; } }
 
 @media (max-width: 960px) {
-  .dots--a { -webkit-mask-image: radial-gradient(80% 36% at 0% 0%, #000, transparent 100%); mask-image: radial-gradient(80% 36% at 0% 0%, #000, transparent 100%); }
-  .dots--b { -webkit-mask-image: radial-gradient(80% 36% at 100% 100%, #000, transparent 100%); mask-image: radial-gradient(80% 36% at 100% 100%, #000, transparent 100%); }
+  .dots--a { -webkit-mask-image: radial-gradient(110% 55% at 0% 0%, #000, transparent 100%); mask-image: radial-gradient(110% 55% at 0% 0%, #000, transparent 100%); }
+  .dots--b { -webkit-mask-image: radial-gradient(110% 55% at 100% 100%, #000, transparent 100%); mask-image: radial-gradient(110% 55% at 100% 100%, #000, transparent 100%); }
   .ghero, .story, .devs { grid-template-columns: 1fr; }
   .ghero__text { padding: 8px 6px 0; }
 
