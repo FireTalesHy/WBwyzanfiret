@@ -4,9 +4,9 @@ Le site reste servi par GitHub Pages, mais la page **Demandes** et la **connexio
 hébergées sur Vercel (dossier `api/`). Tant que les réglages ci-dessous ne sont pas faits, le formulaire répond
 « La base de données n'est pas encore configurée ».
 
-## 1. La base de données (Upstash Redis, gratuit)
-Sur vercel.com, projet **WBwyzanfiret** → onglet **Storage** → **Create Database** → **Upstash for Redis** (offre gratuite),
-puis connecte-la au projet. Vercel ajoute tout seul `KV_REST_API_URL` et `KV_REST_API_TOKEN`.
+## 1. La base de données (fait)
+La base Upstash gratuite `upstash-kv-gray-flame` est reliée au projet **gamebank** sur Vercel, qui fournit
+`KV_REST_API_URL` et `KV_REST_API_TOKEN`. Toutes les clés de GameBank commencent par `gb:`.
 
 ## 2. Le code host
 Projet → **Settings** → **Environment Variables** → ajoute `HOST_CODE` : un code que tu choisis (6 caractères ou plus)
