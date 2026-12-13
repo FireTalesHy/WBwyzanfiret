@@ -84,7 +84,7 @@ window.SITE = {
       avatar: "assets/avatars/cocobat.jpg",
       role: "Coup de main sur Pechadophin & Rap Manager",
       bio: "cocobat a aidé FireTalesHy à faire Pechadophin et Rap Manager.",
-      github: "",
+      github: "https://github.com/cocobatard",
       youtube: "",
       helper: true,
       games: ["pechadophin", "rapmanager"],
