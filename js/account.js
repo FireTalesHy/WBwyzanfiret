@@ -1,5 +1,5 @@
 /*
- * GameBank : comptes joueurs (Google ou e-mail + mot de passe).
+ * GameBank : comptes joueurs (e-mail + mot de passe).
  * Ajoute un bouton « Connexion » dans la barre du haut et une fenêtre de connexion.
  * Le serveur est sur Vercel (/api). Depuis GitHub Pages, on l'appelle à son adresse Vercel.
  */
@@ -92,12 +92,12 @@
       <button class="acct-close" type="button" aria-label="Fermer">×</button>
       <h2 id="acct-title">${mode === "login" ? "Connexion" : "Créer un compte"}</h2>
       <p class="acct-lead">Ton compte te permet de suivre tes demandes et de voir nos réponses.</p>
-      <div class="acct-google" id="acct-google"><p class="acct-muted">Chargement de la connexion Google…</p></div>
-      <div class="acct-sep"><span>ou avec ton e-mail</span></div>
       <form class="acct-form" novalidate>
         ${mode === "register" ? `<label>Pseudo<input name="name" autocomplete="nickname" maxlength="40" required></label>` : ""}
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
         <label>Mot de passe<input name="password" type="password" autocomplete="${mode === "login" ? "current-password" : "new-password"}" minlength="8" maxlength="128" required>${mode === "register" ? "<small>8 caractères au moins.</small>" : ""}</label>
+        ${mode === "register" ? `<button class="acct-team" type="button" aria-expanded="false">Tu fais partie de l'équipe ?</button>
+        <label class="acct-hostcode" hidden>Code host<input name="hostCode" type="password" autocomplete="off" maxlength="120"><small>Donné par l'équipe GameBank. Laisse vide si tu es joueur.</small></label>` : ""}
         <p class="acct-error" role="alert" hidden></p>
         <button class="btn btn--ink" type="submit">${mode === "login" ? "Se connecter" : "Créer mon compte"}</button>
       </form>
@@ -111,6 +111,8 @@
     w.addEventListener("pointerdown", (e) => { if (e.target === w) closeLogin(); });
     w.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLogin(); trapFocus(e, w); });
     $("[data-mode]", w).addEventListener("click", (e) => openLogin(e.target.dataset.mode));
+    const team = $(".acct-team", w);
+    if (team) team.addEventListener("click", () => { const l = $(".acct-hostcode", w); l.hidden = !l.hidden; team.setAttribute("aria-expanded", String(!l.hidden)); if (!l.hidden) $("input", l).focus(); });
     $(".acct-form", w).addEventListener("submit", async (e) => {
       e.preventDefault();
       const f = e.target;
@@ -124,7 +126,6 @@
       finally { btn.disabled = false; }
     });
     setTimeout(() => $("input", w)?.focus(), 30);
-    mountGoogle($("#acct-google", w), showErr);
   }
   function closeLogin() { const w = $(".acct-modal"); if (w) { w.remove(); document.body.classList.remove("has-modal"); if (lastFocus) lastFocus.focus(); } }
   function trapFocus(e, root) {
@@ -134,28 +135,6 @@
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   }
-  let gsiLoading = null;
-  function loadGsi() {
-    if (window.google && window.google.accounts) return Promise.resolve();
-    if (!gsiLoading) gsiLoading = new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = ok; s.onerror = ko; document.head.append(s); });
-    return gsiLoading;
-  }
-  async function mountGoogle(box, showErr) {
-    const cfg = await getConfig();
-    if (!cfg.googleClientId) { box.innerHTML = `<p class="acct-muted">La connexion Google arrive bientôt.</p>`; return; }
-    try { await loadGsi(); } catch { box.innerHTML = `<p class="acct-muted">Impossible de charger la connexion Google.</p>`; return; }
-    if (!box.isConnected) return;
-    box.innerHTML = "";
-    google.accounts.id.initialize({
-      client_id: cfg.googleClientId,
-      callback: async (resp) => {
-        try { setSession(await api("auth", { method: "POST", body: { action: "google", credential: resp.credential } })); closeLogin(); toast(`Bienvenue, ${user.name} !`); }
-        catch (ex) { showErr(ex.message); }
-      },
-    });
-    google.accounts.id.renderButton(box, { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: "fr", width: Math.min(320, box.clientWidth || 320) });
-  }
-
   function toast(msg) {
     const t = document.createElement("div");
     t.className = "acct-toast glass";

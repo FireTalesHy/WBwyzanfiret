@@ -1,4 +1,4 @@
-// Sessions signées (HMAC), mots de passe (scrypt), vérification Google, rôles.
+// Sessions signées (HMAC), mots de passe (scrypt), rôles.
 const crypto = require("crypto");
 const { fail } = require("./http");
 
@@ -22,7 +22,7 @@ const b64 = (buf) => Buffer.from(buf).toString("base64url");
 const DAYS = 30;
 
 function sign(user) {
-  const payload = b64(JSON.stringify({ e: user.email, n: user.name, p: user.provider, x: Date.now() + DAYS * 864e5 }));
+  const payload = b64(JSON.stringify({ e: user.email, n: user.name, p: user.provider, h: user.host ? 1 : 0, x: Date.now() + DAYS * 864e5 }));
   const mac = b64(crypto.createHmac("sha256", secret()).update(payload).digest());
   return `${payload}.${mac}`;
 }
@@ -34,15 +34,23 @@ function verify(token) {
   try {
     const p = JSON.parse(Buffer.from(payload, "base64url").toString());
     if (!p.e || p.x < Date.now()) return null;
-    return { email: p.e, name: p.n, provider: p.p };
+    return { email: p.e, name: p.n, provider: p.p, host: p.h === 1 };
   } catch { return null; }
 }
 function session(req) {
   const h = req.headers.authorization || "";
   return h.startsWith("Bearer ") ? verify(h.slice(7)) : null;
 }
-// seuls les comptes Google (adresse vérifiée par Google) peuvent être « host »
-function isAdmin(s) { return !!s && s.provider === "google" && adminEmails().has(s.email); }
+// « host » : adresse de la liste ET compte créé avec le code host (HOST_CODE sur Vercel).
+// Retirer une adresse de la liste lui retire l'accès tout de suite.
+function isAdmin(s) { return !!s && s.host === true && adminEmails().has(s.email); }
+function checkHostCode(code) {
+  const ref = process.env.HOST_CODE || "";
+  if (ref.length < 6) return null; // pas encore configuré
+  const a = crypto.createHash("sha256").update(String(code || "")).digest();
+  const b = crypto.createHash("sha256").update(ref).digest();
+  return crypto.timingSafeEqual(a, b);
+}
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
   const hash = crypto.scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1 }).toString("hex");
@@ -54,15 +62,4 @@ function checkPassword(password, salt, hash) {
   return ref.length === h.length && crypto.timingSafeEqual(h, ref);
 }
 
-async function verifyGoogle(credential) {
-  const clientId = process.env.GOOGLE_CLIENT_ID;
-  if (!clientId) throw fail(503, "La connexion Google n'est pas encore configurée sur Vercel (GOOGLE_CLIENT_ID).");
-  const r = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(credential));
-  if (!r.ok) throw fail(401, "Connexion Google refusée.");
-  const t = await r.json();
-  const okIss = t.iss === "accounts.google.com" || t.iss === "https://accounts.google.com";
-  if (t.aud !== clientId || !okIss || String(t.email_verified) !== "true" || Number(t.exp) * 1000 < Date.now()) throw fail(401, "Connexion Google refusée.");
-  return { email: String(t.email).toLowerCase(), name: String(t.name || t.given_name || t.email.split("@")[0]).slice(0, 40), picture: t.picture || "" };
-}
-
-module.exports = { sign, verify, session, isAdmin, adminEmails, hashPassword, checkPassword, verifyGoogle };
+module.exports = { sign, verify, session, isAdmin, adminEmails, hashPassword, checkPassword, checkHostCode };

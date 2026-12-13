@@ -1,7 +1,7 @@
 /*
  * GameBank : page « Demandes ».
  * Tout le monde peut envoyer une demande. Un joueur connecté suit les siennes.
- * Les hosts (adresses autorisées, connectées avec Google) voient et traitent toutes les demandes.
+ * Les hosts (adresses de l'équipe, comptes créés avec le code host) voient et traitent toutes les demandes.
  */
 (() => {
   "use strict";

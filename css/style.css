@@ -1123,9 +1123,6 @@ kbd {
 .acct-box h2 { font-size: clamp(28px, 4vw, 38px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
 .acct-lead, .acct-muted { margin: 0; color: var(--ink-2); font-size: 15px; }
 .acct-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(11, 11, 12, 0.06); font-size: 24px; cursor: pointer; }
-.acct-google { min-height: 44px; display: grid; place-items: center; }
-.acct-sep { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: 13px; }
-.acct-sep::before, .acct-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .acct-form, .req-form { display: grid; gap: 14px; }
 .acct-form label, .req-form label, .req-filters label, .req__edit label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
 .acct-form small, .req-form small, .req__edit small { font-weight: 400; color: var(--ink-3); }
@@ -1135,6 +1132,8 @@ kbd {
 .acct-form input:focus-visible, .req-form :is(input, select, textarea):focus-visible, .req-filters :is(input, select):focus-visible, .req__edit :is(select, textarea):focus-visible { outline: 2px solid var(--red); outline-offset: 1px; border-color: transparent; }
 .acct-error { margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(239, 34, 52, 0.08); color: var(--red-deep); font-size: 14px; }
 .acct-switch { margin: 0; font-size: 14px; color: var(--ink-2); }
+.acct-team { justify-self: start; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.acct-hostcode[hidden] { display: none !important; }
 .acct-switch button, .linkbtn { padding: 0; border: 0; background: none; color: var(--red-deep); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .acct-toast { position: fixed; left: 50%; bottom: 24px; z-index: 140; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; font-weight: 500; animation: toastin 3.2s var(--ease) forwards; }
 @keyframes toastin { 0% { opacity: 0; transform: translate(-50%, 12px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
