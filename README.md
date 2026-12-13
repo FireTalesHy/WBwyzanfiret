@@ -2,16 +2,25 @@
 
 **▶ Voir le site : https://firetaleshy.github.io/WBwyzanfiret/**
 
-Site vitrine en verre dépoli (glassmorphism) rouge et blanc : l'écran est coupé en deux, avec les jeux de chacun de son côté. Derrière le verre flottent des sprites tirés des jeux eux-mêmes.
+Site multi-pages en verre dépoli (glassmorphism) rouge et blanc, avec des sprites pixel art qui flottent derrière le verre. Statique : HTML, CSS et JS, aucune dépendance.
 
-| Joueur | Jeux |
+| Page | Fichier | Contenu |
+| --- | --- | --- |
+| Accueil | `index.html` | Présentation, cartes des jeux (l'extrait se lance au survol), les devs |
+| Jeux | `jeux.html` | Sélecteur : choisir un jeu, voir son extrait, jouer (lien direct : `jeux.html#rapmanager`) |
+| Fiche de jeu | `yokusotd.html`, `pechadophin.html`, `rapmanager.html` | Extrait, description, en bref, galerie de sprites, jeu précédent / suivant |
+| Devs | `devs.html` | Profils de Wyzan et FireTalesHy |
+| Aide | `aide.html` | Questions fréquentes |
+| Erreur | `404.html` | Page affichée par GitHub Pages pour une adresse inconnue |
+
+Le bouton **Jeu au hasard** de la barre du haut ouvre la fiche d'un jeu tiré au sort.
+
+| Dev | Jeux |
 | --- | --- |
 | Wyzan | [YokusoTD](https://firetaleshy.github.io/YokusoTD/) |
 | FireTalesHy | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) |
 
 ## Lancer en local
-
-Aucune dépendance, c'est du HTML/CSS/JS statique :
 
 ```bash
 python3 -m http.server 8000
@@ -23,18 +32,27 @@ puis ouvrir http://localhost:8000.
 
 Tout se règle dans `js/data.js` :
 
-- **Pseudo** : champ `pseudo`.
-- **Photo de profil** : déposer l'image dans `assets/avatars/` puis indiquer son chemin dans `avatar` (ex. `"assets/avatars/moi.png"`). Laissé vide, un monogramme est affiché.
-- **Jeux** : titre, description, lien du bouton JOUER (`url`) et GIF (`gif`).
-- **Fond** : liste `sprites` (position en % de l'écran, taille, profondeur de parallaxe).
+- **Devs** (`players`) : pseudo, rôle, bio, photo (`avatar`, vide = monogramme), lien `github`, sprites de l'accueil.
+- **Jeux** (`games`) : titre, sous-titre, genre, description, texte de la fiche (`story`), puces (`facts`), GIF, affiche, lien du bouton Jouer, galerie de sprites, sprites du fond de la fiche.
+- **Aide** (`faq`) : questions et réponses.
+
+### Ajouter un jeu
+
+1. Ajouter ses fichiers dans `assets/games/` (GIF et affiche `-poster.jpg`) et `assets/sprites/`.
+2. Ajouter une entrée dans `games` de `js/data.js` et son `slug` dans la liste `games` du dev.
+3. Copier `yokusotd.html` en `<slug>.html` et changer `data-game`, le titre et la description.
+
+Le menu, les cartes, le pied de page et le jeu au hasard se mettent à jour tout seuls.
 
 ## Fichiers
 
 ```
-index.html            structure de la page
-css/style.css         toute la direction artistique
-js/data.js            contenu (pseudos, avatars, jeux, sprites)
-js/main.js            rendu, parallaxe, reflets
-assets/games/*.gif    extraits de gameplay (7 à 7,5 s, filmés dans les vrais jeux)
-assets/sprites/*.png  sprites des jeux recolorés en rouge et blanc
+*.html                  une page par fichier (structure, titre, description)
+css/style.css           toute la direction artistique
+js/data.js              contenu : devs, jeux, FAQ
+js/main.js              navigation, rendu des pages, effets (parallaxe, reflets, inclinaison)
+assets/games/*.gif      extraits de gameplay
+assets/games/*-poster.jpg  affiches légères affichées avant le GIF
+assets/sprites/*.png    sprites des jeux recolorés en rouge et blanc
+assets/favicon.svg      icône du site
 ```

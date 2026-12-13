@@ -3,62 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GameBank</title>
-  <meta name="claude:search" content="GameBank : site vitrine de deux développeurs de jeux indé, en verre dépoli blanc avec des accents rouges et du texte noir, coupé en deux au milieu. Chaque côté montre un profil, des GIF de gameplay et un bouton Jouer qui ouvre le jeu : YokusoTD, Pechadophin et Rap Manager. Portfolio de jeux web façon glassmorphism, avec des sprites pixel art qui flottent derrière le verre.">
-  <meta name="description" content="Les jeux de Wyzan et FireTalesHy : YokusoTD, Pechadophin et Rap Manager. Jouables dans le navigateur.">
+  <title>GameBank · jeux web de Wyzan et FireTalesHy</title>
+  <meta name="description" content="Les jeux de Wyzan et FireTalesHy : YokusoTD, Pechadophin et Rap Manager. Gratuits, jouables dans le navigateur sur PC et mobile.">
   <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GameBank">
+  <meta property="og:title" content="GameBank · jeux web de Wyzan et FireTalesHy">
+  <meta property="og:description" content="Les jeux de Wyzan et FireTalesHy : YokusoTD, Pechadophin et Rap Manager. Gratuits, jouables dans le navigateur sur PC et mobile.">
+  <meta property="og:url" content="https://firetaleshy.github.io/WBwyzanfiret/">
+  <meta property="og:image" content="https://firetaleshy.github.io/WBwyzanfiret/assets/games/yokusotd-poster.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-  <!-- Décor : gameplay derrière le verre -->
-  <div class="scene" aria-hidden="true">
-    <div class="glow glow--left"></div>
-    <div class="glow glow--right"></div>
-    <div class="orb orb--a"></div>
-    <div class="orb orb--b"></div>
-    <div class="orb orb--c"></div>
-    <div class="ring ring--a"></div>
-    <div class="ring ring--b"></div>
-    <div class="ring ring--c"></div>
-    <div class="sprites" id="sprites"></div>
-  </div>
-  <div class="grain" aria-hidden="true"></div>
+<body data-page="home">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header id="site-nav"></header>
+  <main id="main">
+    <div class="page stack">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__card glass lit">
+          <p class="hero__tag glass" data-enter><span class="dot"></span>Collectif de jeux indé depuis 2025</p>
+          <h1 class="hero__title" id="hero-title" data-enter>Game<span>Bank</span></h1>
+          <p class="hero__lead" data-enter>La banque de jeux de <strong>Wyzan</strong> et <strong>FireTalesHy</strong>. Tower defense, plateforme, gestion : tout se joue directement dans le navigateur, sans rien installer.</p>
+          <div class="hero__cta" data-enter>
+            <a class="btn btn--ink" href="#games">Choisir un jeu</a>
+            <a class="btn glass" href="devs.html">Rencontrer les devs</a>
+          </div>
+          <ul class="stats" data-enter>
+            <li class="glass"><b>2</b><span>devs</span></li>
+            <li class="glass"><b>3</b><span>jeux</span></li>
+            <li class="glass"><b>0&nbsp;€</b><span>gratuit</span></li>
+            <li class="glass"><b>PC</b><span>et mobile</span></li>
+          </ul>
+        </div>
+      </section>
 
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="Accueil">
-      <span class="brand__mark glass">G<i>B</i></span>
-      <span class="brand__text">GameBank</span>
-    </a>
-    <p class="topbar__meta glass"><span class="dot"></span>2 devs · 3 jeux · jouables dans le navigateur</p>
-  </header>
+      <section id="games" aria-labelledby="games-title">
+        <div class="section-head">
+          <h2 id="games-title">Choisis ton jeu</h2>
+          <p>Survole une carte pour lancer l'extrait de gameplay. Le bouton Jouer ouvre le jeu dans un nouvel onglet.</p>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
 
-  <section class="hero" aria-labelledby="hero-title">
-   <div class="hero__card glass">
-    <p class="hero__eyebrow"><span class="hero__tick"></span>Collectif de jeux indé · depuis 2025</p>
-    <h1 class="hero__title" id="hero-title">Game<span>Bank</span></h1>
-    <p class="hero__lead">La banque de jeux de <strong>Wyzan</strong> et <strong>FireTalesHy</strong>. Tower defense, plateforme, gestion : tout se joue directement dans le navigateur, sans rien installer.</p>
-    <ul class="hero__stats">
-      <li class="glass"><b>2</b><span>devs</span></li>
-      <li class="glass"><b>3</b><span>jeux</span></li>
-      <li class="glass"><b>0&nbsp;€</b><span>gratuit</span></li>
-      <li class="glass"><b>PC</b><span>& mobile</span></li>
-    </ul>
-    <a class="hero__scroll" href="#split">Choisis ton jeu <span aria-hidden="true">↓</span></a>
-   </div>
-  </section>
+      <div class="strip glass" aria-hidden="true"><div class="strip__track" id="strip"></div></div>
 
-  <main class="split" id="split">
-    <!-- rempli par js/main.js depuis js/data.js -->
+      <section aria-labelledby="devs-title">
+        <div class="section-head">
+          <h2 id="devs-title">Les devs</h2>
+          <p>Deux développeurs, trois jeux. Chacun fait le sien de A à Z.</p>
+        </div>
+        <div class="devs" id="devs-home"></div>
+      </section>
+    </div>
   </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> · Fait à deux</span>
-    <span>Parfait sur PC, tablette et mobile</span>
-  </footer>
-
+  <footer id="site-footer"></footer>
+  <noscript><p style="position:relative;z-index:5;text-align:center;padding:24px">GameBank a besoin de JavaScript. Accès direct : <a href="https://firetaleshy.github.io/YokusoTD/">YokusoTD</a> · <a href="https://pechadophin.vercel.app/">Pechadophin</a> · <a href="https://firetaleshy.github.io/RapManager/">Rap Manager</a></p></noscript>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
