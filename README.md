@@ -2,7 +2,7 @@
 
 **▶ Voir le site : https://firetaleshy.github.io/WBwyzanfiret/**
 
-Site multi-pages en verre dépoli (glassmorphism) rouge et blanc, avec des sprites des jeux recolorés en rouge qui flottent derrière le verre ; les galeries montrent les sprites dans leurs couleurs d'origine. Statique : HTML, CSS et JS, aucune dépendance.
+Site multi-pages en verre dépoli (glassmorphism) rouge et blanc, sur un fond de dégradés rouges et de trame de points ; les galeries montrent les sprites des jeux dans leurs couleurs d'origine. Statique : HTML, CSS et JS, aucune dépendance.
 
 | Page | Fichier | Contenu |
 | --- | --- | --- |
@@ -36,8 +36,8 @@ puis ouvrir http://localhost:8000.
 
 Tout se règle dans `js/data.js` :
 
-- **Devs** (`players`) : pseudo, rôle, bio, photo (`avatar`, vide = monogramme), liens `github` et `youtube`, sprites de l'accueil.
-- **Jeux** (`games`) : titre, sous-titre, genre, description, texte de la fiche (`story`), puces (`facts`), GIF, affiche, lien du bouton Jouer, galerie de sprites, sprites du fond de la fiche.
+- **Devs** (`players`) : pseudo, rôle, bio, photo (`avatar`, vide = monogramme), liens `github` et `youtube`.
+- **Jeux** (`games`) : titre, sous-titre, genre, description, texte de la fiche (`story`), puces (`facts`), GIF, affiche, lien du bouton Jouer, galerie de sprites.
 - **Aide** (`faq`) : questions et réponses.
 
 ### Ajouter un jeu
@@ -54,11 +54,11 @@ Le menu, les cartes, le pied de page et le jeu au hasard se mettent à jour tout
 *.html                  une page par fichier (structure, titre, description)
 css/style.css           toute la direction artistique
 js/data.js              contenu : devs, jeux, FAQ
-js/main.js              navigation, rendu des pages, effets (parallaxe, reflets, inclinaison)
+js/main.js              navigation, rendu des pages, effets (reflets, inclinaison, trame de points)
 assets/games/*.gif      extraits de gameplay
 assets/games/*-poster.jpg  affiches légères affichées avant le GIF
 assets/sprites/*.png    sprites des jeux en couleurs d'origine (galeries, sélecteur, bandeau)
-assets/sprites/rouge/   versions recolorées en rouge (décor flottant derrière le verre)
+assets/sprites/rouge/   versions recolorées en rouge (404, archives)
 assets/favicon.svg      icône du site
 manifest.webmanifest    installation sur l'écran d'accueil
 sitemap.xml, robots.txt référencement

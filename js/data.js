@@ -1,19 +1,16 @@
 /*
  * Contenu du site : c'est le seul fichier à modifier pour changer les pseudos,
- * les photos de profil, les jeux, leurs pages ou les sprites du fond.
+ * les photos de profil, les jeux, leurs pages ou la FAQ.
  *
  * players : les devs. `games` liste les identifiants (slug) de leurs jeux.
  *   avatar  : chemin d'une image. Vide ("") = monogramme généré.
  *   github  : lien du profil GitHub, youtube : lien de la chaîne (vide = rien affiché).
- *   sprites : éléments rouges (assets/sprites/rouge/) qui flottent sur l'accueil (x / y en % de l'écran,
- *             size en px, depth = force de la parallaxe, rot = inclinaison).
  *
  * games : une entrée = une carte sur l'accueil + une page `<slug>.html`.
  *   url      : lien du bouton Jouer.
  *   gif      : extrait de gameplay. poster : image légère affichée avant le GIF.
  *   facts    : puces « en bref ».
  *   gallery  : sprites du jeu en couleurs d'origine, affichés sur sa page.
- *   sprites  : décor flottant de la page du jeu (versions rouges).
  */
 window.SITE = {
   name: "GameBank",
@@ -27,14 +24,6 @@ window.SITE = {
       github: "",
       youtube: "",
       games: ["yokusotd"],
-      sprites: [
-        { src: "assets/sprites/rouge/yk-hydra.png", x: 4, y: 64, size: 300, depth: 26, rot: -6 },
-        { src: "assets/sprites/rouge/yk-oni-king.png", x: 50, y: 64, size: 140, depth: 38, rot: 8 },
-        { src: "assets/sprites/rouge/yk-samurai.png", x: 3, y: 30, size: 200, depth: 18, rot: -10 },
-        { src: "assets/sprites/rouge/yk-spirit.png", x: 41, y: 72, size: 90, depth: 50, rot: 12 },
-        { src: "assets/sprites/rouge/yk-mage.png", x: 30, y: 46, size: 190, depth: 30, rot: 4 },
-        { src: "assets/sprites/rouge/yk-oni-white.png", x: 14, y: 40, size: 130, depth: 44, rot: -4 },
-      ],
     },
     {
       id: "firetaleshy",
@@ -45,16 +34,6 @@ window.SITE = {
       github: "https://github.com/FireTalesHy",
       youtube: "https://www.youtube.com/@firetaleshioff",
       games: ["pechadophin", "rapmanager"],
-      sprites: [
-        { src: "assets/sprites/rouge/pe-shark.png", x: 86, y: 40, size: 240, depth: 24, rot: 8 },
-        { src: "assets/sprites/rouge/pe-dolphin.png", x: 54, y: 30, size: 190, depth: 42, rot: -12 },
-        { src: "assets/sprites/rouge/pe-dolphin-2.png", x: 86, y: 52, size: 170, depth: 34, rot: 14 },
-        { src: "assets/sprites/rouge/pe-fisher.png", x: 60, y: 70, size: 130, depth: 48, rot: -6 },
-        { src: "assets/sprites/rouge/pe-jelly.png", x: 90, y: 22, size: 120, depth: 56, rot: 6 },
-        { src: "assets/sprites/rouge/rm-artist-2.png", x: 78, y: 76, size: 150, depth: 30, rot: 8 },
-        { src: "assets/sprites/rouge/rm-artist-3.png", x: 56, y: 88, size: 110, depth: 40, rot: -10 },
-        { src: "assets/sprites/rouge/pe-heart.png", x: 95, y: 90, size: 70, depth: 60, rot: 10 },
-      ],
     },
   ],
 
@@ -85,13 +64,6 @@ window.SITE = {
         { src: "assets/sprites/yk-fire.png", name: "Brasier" },
         { src: "assets/sprites/yk-spirit.png", name: "Esprit" },
       ],
-      sprites: [
-        { src: "assets/sprites/rouge/yk-hydra.png", x: 6, y: 78, size: 280, depth: 26, rot: -6 },
-        { src: "assets/sprites/rouge/yk-oni-king.png", x: 94, y: 30, size: 170, depth: 38, rot: 8 },
-        { src: "assets/sprites/rouge/yk-samurai.png", x: 4, y: 26, size: 200, depth: 18, rot: -10 },
-        { src: "assets/sprites/rouge/yk-spirit.png", x: 92, y: 82, size: 90, depth: 50, rot: 12 },
-        { src: "assets/sprites/rouge/yk-fire.png", x: 88, y: 58, size: 200, depth: 30, rot: 4 },
-      ],
     },
     {
       slug: "pechadophin",
@@ -118,13 +90,6 @@ window.SITE = {
         { src: "assets/sprites/pe-chest.png", name: "Coffre" },
         { src: "assets/sprites/pe-heart.png", name: "Cœur" },
       ],
-      sprites: [
-        { src: "assets/sprites/rouge/pe-shark.png", x: 92, y: 74, size: 250, depth: 24, rot: 8 },
-        { src: "assets/sprites/rouge/pe-dolphin.png", x: 6, y: 34, size: 200, depth: 42, rot: -12 },
-        { src: "assets/sprites/rouge/pe-fisher.png", x: 5, y: 80, size: 130, depth: 48, rot: -6 },
-        { src: "assets/sprites/rouge/pe-jelly.png", x: 92, y: 24, size: 130, depth: 56, rot: 6 },
-        { src: "assets/sprites/rouge/pe-heart.png", x: 50, y: 94, size: 70, depth: 60, rot: 10 },
-      ],
     },
     {
       slug: "rapmanager",
@@ -149,12 +114,6 @@ window.SITE = {
         { src: "assets/sprites/rm-artist-4.png", name: "Artiste 4" },
         { src: "assets/sprites/rm-artist-5.png", name: "Artiste 5" },
         { src: "assets/sprites/rm-studio.png", name: "Le studio" },
-      ],
-      sprites: [
-        { src: "assets/sprites/rouge/rm-artist-2.png", x: 6, y: 70, size: 170, depth: 30, rot: 8 },
-        { src: "assets/sprites/rouge/rm-artist-3.png", x: 94, y: 36, size: 150, depth: 40, rot: -10 },
-        { src: "assets/sprites/rouge/rm-artist-5.png", x: 5, y: 26, size: 140, depth: 24, rot: -6 },
-        { src: "assets/sprites/rouge/rm-artist-1.png", x: 93, y: 80, size: 150, depth: 46, rot: 7 },
       ],
     },
   ],

@@ -96,11 +96,7 @@
   function buildScene() {
     const scene = el("div", "scene");
     scene.setAttribute("aria-hidden", "true");
-    scene.innerHTML = `
-      <div class="glow glow--left"></div><div class="glow glow--right"></div>
-      <div class="orb orb--a"></div><div class="orb orb--b"></div><div class="orb orb--c"></div>
-      <div class="ring ring--a"></div><div class="ring ring--b"></div><div class="ring ring--c"></div>
-      <div class="sprites" id="sprites"></div>`;
+    scene.innerHTML = `<div class="dots dots--a"></div><div class="dots dots--b"></div>`;
     const grain = el("div", "grain");
     grain.setAttribute("aria-hidden", "true");
     const bar = el("div", "progress");
@@ -194,50 +190,18 @@
     });
   }
 
-  /* ---------- sprites du fond, parallaxe, reflets ---------- */
-  function buildSprites(list) {
-    const layer = $("#sprites");
-    const out = [];
-    list.forEach((s, k) => {
-      const wrap = el("div", "sprite");
-      wrap.style.left = s.x + "%";
-      wrap.style.top = s.y + "%";
-      wrap.style.setProperty("--size", s.size + "px");
-      wrap.style.setProperty("--rot", (s.rot || 0) + "deg");
-      wrap.style.setProperty("--delay", -(k * 1.7) + "s");
-      wrap.style.setProperty("--dur", 7 + (k % 4) * 1.5 + "s");
-      const img = el("img");
-      img.src = s.src;
-      img.alt = "";
-      img.decoding = "async";
-      wrap.append(img);
-      layer.append(wrap);
-      out.push({ node: wrap, depth: s.depth || 20 });
-    });
-    return out;
-  }
-
-  function wireParallax(sprites) {
+  /* ---------- trame de points : léger décalage au défilement ---------- */
+  function wireDots() {
     if (reduceMotion) return;
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const a = $(".dots--a"), b = $(".dots--b");
+    let queued = false;
     const render = () => {
-      const sy = scrollY;
-      for (const s of sprites) {
-        s.node.style.translate = `${(-cx * s.depth).toFixed(2)}px ${(-cy * s.depth - sy * s.depth * 0.012).toFixed(2)}px`;
-      }
+      queued = false;
+      const y = scrollY;
+      a.style.translate = `0 ${(-y * 0.06).toFixed(1)}px`;
+      b.style.translate = `0 ${(-y * 0.03).toFixed(1)}px`;
     };
-    const tick = () => {
-      cx += (tx - cx) * 0.06;
-      cy += (ty - cy) * 0.06;
-      render();
-      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.0005 ? requestAnimationFrame(tick) : 0;
-    };
-    addEventListener("pointermove", (e) => {
-      tx = e.clientX / innerWidth - 0.5;
-      ty = e.clientY / innerHeight - 0.5;
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-    addEventListener("scroll", () => { if (!raf) requestAnimationFrame(render); }, { passive: true });
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(render); } }, { passive: true });
   }
 
   function wireLight() {
@@ -730,11 +694,7 @@
   wireTop();
   wireSecret();
 
-  const bgSprites =
-    page === "game" && gameBySlug(body.dataset.game)
-      ? gameBySlug(body.dataset.game).sprites
-      : players.flatMap((p) => p.sprites);
-  wireParallax(buildSprites(bgSprites));
+  wireDots();
   wireLight();
   wireProgress();
 
