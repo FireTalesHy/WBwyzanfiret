@@ -604,6 +604,13 @@ a.shot:hover img { transform: scale(1.04); }
 .story__card p { max-width: 58ch; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
 .story__card .chips { margin-top: 4px; }
 .story__card .chips li { font-size: 15px; padding: 9px 18px; }
+/* aide aux joueurs */
+.guide__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(14px, 1.8vw, 26px); align-items: start; }
+.guide__card { display: grid; gap: 14px; padding: var(--pad); border-radius: var(--radius-xl); }
+.guide__card h3 { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+.guide__card ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.guide__card li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.guide__card li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--red, #e0243a); box-shadow: 0 0 0 3px rgba(224, 36, 58, 0.15); }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: clamp(12px, 1.4vw, 20px); margin: 0; padding: 0; list-style: none; }
 .tile {

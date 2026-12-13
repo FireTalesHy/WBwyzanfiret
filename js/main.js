@@ -544,6 +544,15 @@
           <p>Gratuit, directement dans le navigateur. Rien à installer.</p></div>`;
       root.append(story);
 
+      if (g.tips && g.tips.length) {
+        const help = el("section", "guide");
+        help.setAttribute("aria-labelledby", "guide-title");
+        const count = g.tips.reduce((n, t) => n + t.items.length, 0);
+        help.innerHTML = `<div class="section-head"><h2 id="guide-title">Aide aux joueurs</h2><p>${count} conseils pour réussir tes parties de ${esc(g.title)}, du premier essai jusqu'aux records.</p></div>
+          <div class="guide__grid">${g.tips.map((t) => `<article class="guide__card glass lit"><h3>${esc(t.title)}</h3><ul>${t.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></article>`).join("")}</div>`;
+        root.append(help);
+      }
+
       const gal = el("section");
       gal.setAttribute("aria-labelledby", "gal-title");
       gal.innerHTML = `<div class="section-head"><h2 id="gal-title">Les sprites</h2><p>Les vrais personnages et objets du jeu. Clique sur l'un d'eux.</p></div>`;
