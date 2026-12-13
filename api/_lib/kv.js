@@ -17,8 +17,18 @@ async function call(path, body) {
   if (!r.ok || j.error) throw new Error(j.error || `Erreur base de données (${r.status})`);
   return j;
 }
-async function cmd(...args) { return (await call("", args)).result; }
-async function pipe(cmds) { return (await call("/pipeline", cmds)).map((x) => { if (x.error) throw new Error(x.error); return x.result; }); }
+// Toutes les clés de GameBank sont préfixées par « gb: » : la base est partagée avec d'autres projets.
+const PREFIX = "gb:";
+const ALL_KEYS = new Set(["MGET", "DEL", "EXISTS"]);
+function scoped(args) {
+  const [c, ...rest] = args;
+  const name = String(c).toUpperCase();
+  if (ALL_KEYS.has(name)) return [c, ...rest.map((k) => PREFIX + k)];
+  if (rest.length) rest[0] = PREFIX + rest[0];
+  return [c, ...rest];
+}
+async function cmd(...args) { return (await call("", scoped(args))).result; }
+async function pipe(cmds) { return (await call("/pipeline", cmds.map(scoped))).map((x) => { if (x.error) throw new Error(x.error); return x.result; }); }
 
 async function getJSON(key) { const v = await cmd("GET", key); return v ? JSON.parse(v) : null; }
 async function setJSON(key, val) { return cmd("SET", key, JSON.stringify(val)); }
