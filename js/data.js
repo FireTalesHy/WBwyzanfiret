@@ -4,7 +4,7 @@
  *
  * players : les devs. `games` liste les identifiants (slug) de leurs jeux.
  *   avatar  : chemin d'une image. Vide ("") = monogramme généré.
- *   github  : lien du profil (laisser vide pour ne rien afficher).
+ *   github  : lien du profil GitHub, youtube : lien de la chaîne (vide = rien affiché).
  *   sprites : éléments qui flottent sur l'accueil (x / y en % de l'écran,
  *             size en px, depth = force de la parallaxe, rot = inclinaison).
  *
@@ -25,6 +25,7 @@ window.SITE = {
       role: "Créateur de YokusoTD",
       bio: "Pixel art, shaders et tower defense : Wyzan construit la Porte des Oni, sa carte, ses héros et ses vagues.",
       github: "",
+      youtube: "",
       games: ["yokusotd"],
       sprites: [
         { src: "assets/sprites/yk-hydra.png", x: 4, y: 64, size: 300, depth: 26, rot: -6 },
@@ -42,6 +43,7 @@ window.SITE = {
       role: "Créateur de Pechadophin & Rap Manager",
       bio: "Des dauphins qui prennent le pouvoir, un label de rap à faire grimper au classement : FireTalesHy mélange plateforme et gestion.",
       github: "https://github.com/FireTalesHy",
+      youtube: "https://www.youtube.com/@firetaleshioff",
       games: ["pechadophin", "rapmanager"],
       sprites: [
         { src: "assets/sprites/pe-shark.png", x: 86, y: 40, size: 240, depth: 24, rot: 8 },

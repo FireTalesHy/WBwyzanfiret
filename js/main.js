@@ -20,6 +20,13 @@
   };
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
+  };
+  const isTyping = (t) => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const playerOf = (g) => players.find((p) => p.id === g.dev);
   const gameBySlug = (slug) => games.find((g) => g.slug === slug);
 
@@ -28,6 +35,10 @@
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
     dice: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
+    up: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.27 5 12 5 12 5s-6.27 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.73 19 12 19 12 19s6.27 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8z"/><path fill="#fff" d="m10 15 5.2-3L10 9z"/></svg>',
     github: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>',
   };
 
@@ -119,7 +130,8 @@
           ${NAV.map((n) => `<li><a href="${n.href}"${n.id === current ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}
         </ul>
         <div class="nav__actions">
-          <button class="btn btn--ink btn--roll" type="button" data-random>${ICON.dice}<span data-random-label>Jeu au hasard</span></button>
+          <button class="btn glass btn--search" type="button" data-search aria-label="Rechercher (${isMac ? "Cmd" : "Ctrl"} K)">${ICON.search}<span>Rechercher</span><kbd>${isMac ? "⌘" : "Ctrl"} K</kbd></button>
+          <button class="btn btn--ink btn--roll" type="button" data-random aria-label="Jeu au hasard">${ICON.dice}<span data-random-label>Jeu au hasard</span></button>
           <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu"><span></span></button>
         </div>
       </nav>`;
@@ -262,7 +274,7 @@
     if (href) {
       a.href = href;
       a.setAttribute("aria-label", label);
-      if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
+      if (newTab) { a.target = "_blank"; a.rel = "noopener"; a.dataset.play = g.slug; }
     }
     const img = el("img");
     img.alt = `Extrait de gameplay de ${g.title}`;
@@ -298,6 +310,7 @@
     a.href = g.url;
     a.target = "_blank";
     a.rel = "noopener";
+    a.dataset.play = g.slug;
     a.setAttribute("aria-label", `Jouer à ${g.title} (s'ouvre dans un nouvel onglet)`);
     a.innerHTML = `<span class="play__icon">${ICON.play}</span><span class="play__label">Jouer</span><span class="play__arrow">${ICON.arrow}</span>`;
     return a;
@@ -363,6 +376,7 @@
     const links = el("div", "dev__links");
     if (compact) links.innerHTML = `<a class="btn glass" href="devs.html#${p.id}">Voir le profil</a>`;
     else if (p.github) links.innerHTML = `<a class="btn glass" href="${esc(p.github)}" target="_blank" rel="noopener">${ICON.github}GitHub</a>`;
+    if (p.youtube) links.insertAdjacentHTML("beforeend", `<a class="btn glass btn--yt" href="${esc(p.youtube)}" target="_blank" rel="noopener" aria-label="Chaîne YouTube de ${esc(p.pseudo)} (nouvel onglet)">${ICON.youtube}YouTube</a>`);
     if (links.children.length) s.append(links);
     return s;
   }
@@ -370,6 +384,17 @@
   /* ---------- pages ---------- */
   const pages = {
     home() {
+      const last = store.get("gb:last", null);
+      const lastGame = last && gameBySlug(last.slug);
+      if (lastGame) {
+        const a = el("a", "btn glass btn--resume", `<span class="resume__dot">${ICON.play}</span>Reprendre ${esc(lastGame.title)}`);
+        a.href = lastGame.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.dataset.play = lastGame.slug;
+        a.setAttribute("aria-label", `Reprendre ${lastGame.title} (nouvel onglet)`);
+        $(".hero__cta").prepend(a);
+      }
       const grid = $("#cards");
       games.forEach((g) => grid.append(gameCard(g)));
 
@@ -485,9 +510,15 @@
         <div class="ghero__media"></div>`;
       const actions = $(".ghero__actions", hero);
       actions.append(playButton(g));
-      const share = el("button", "btn glass", `${ICON.copy}Copier le lien`);
+      const url = location.href.split("#")[0];
+      const native = !!navigator.share && !canHover;
+      const share = el("button", "btn glass", native ? `${ICON.share}Partager` : `${ICON.copy}Copier le lien`);
       share.type = "button";
-      share.addEventListener("click", () => copyLink(location.href.split("#")[0]));
+      share.addEventListener("click", async () => {
+        if (!native) return copyLink(url);
+        try { await navigator.share({ title: `${g.title} · ${SITE.name}`, text: g.description, url }); }
+        catch (err) { if (err && err.name !== "AbortError") copyLink(url); }
+      });
       actions.append(share);
       $(".ghero__media", hero).append(shot(g, { href: g.url, label: `Jouer à ${g.title} (nouvel onglet)`, mode: "now", newTab: true }));
       root.append(hero);
@@ -549,11 +580,155 @@
     },
   };
 
+  /* ---------- dernier jeu lancé ---------- */
+  function wirePlayed() {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a[data-play]");
+      if (a) store.set("gb:last", { slug: a.dataset.play, t: Date.now() });
+    });
+  }
+
+  /* ---------- recherche rapide (Ctrl/Cmd + K ou /) ---------- */
+  function buildPalette() {
+    const items = [
+      ...games.map((g) => ({ label: g.title, hint: `Fiche du jeu · ${g.genre}`, href: `${g.slug}.html`, keys: `${g.subtitle} ${g.genre} ${playerOf(g).pseudo}` })),
+      ...games.map((g) => ({ label: `Jouer à ${g.title}`, hint: "Nouvel onglet", href: g.url, ext: true, play: g.slug, keys: `${g.genre} lancer` })),
+      ...NAV.map((n) => ({ label: n.label, hint: "Page", href: n.href, keys: "" })),
+      ...players.map((p) => ({ label: p.pseudo, hint: "Dev", href: `devs.html#${p.id}`, keys: p.role })),
+      ...players.filter((p) => p.youtube).map((p) => ({ label: `YouTube de ${p.pseudo}`, hint: "Chaîne YouTube", href: p.youtube, ext: true, keys: "video chaine" })),
+    ];
+    const dlg = el("dialog", "palette");
+    dlg.setAttribute("aria-label", "Recherche");
+    dlg.innerHTML = `
+      <div class="palette__box">
+        <label class="palette__field">${ICON.search}
+          <input type="text" placeholder="Un jeu, une page, un dev…" aria-label="Rechercher" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+          <kbd>Échap</kbd>
+        </label>
+        <ul class="palette__list" id="palette-list" role="listbox" aria-label="Résultats"></ul>
+        <p class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> choisir</span><span><kbd>Entrée</kbd> ouvrir</span></p>
+      </div>`;
+    body.append(dlg);
+    const input = $("input", dlg);
+    const list = $(".palette__list", dlg);
+    let active = 0;
+    let shown = [];
+
+    const setActive = (i) => {
+      active = i;
+      $$("[role=option]", list).forEach((li, k) => li.setAttribute("aria-selected", String(k === i)));
+      input.setAttribute("aria-activedescendant", shown.length ? `pal-${i}` : "");
+      const cur = $(`#pal-${i}`, list);
+      if (cur) cur.scrollIntoView({ block: "nearest" });
+    };
+    const render = () => {
+      const q = norm(input.value.trim());
+      shown = items.filter((it) => !q || norm(`${it.label} ${it.hint} ${it.keys}`).includes(q));
+      list.innerHTML = shown.length
+        ? shown.map((it, i) => `<li role="option" id="pal-${i}"><a href="${esc(it.href)}" tabindex="-1"${it.ext ? ' target="_blank" rel="noopener"' : ""}${it.play ? ` data-play="${it.play}"` : ""}><b>${esc(it.label)}</b><small>${esc(it.hint)}</small></a></li>`).join("")
+        : `<li class="palette__empty">Aucun résultat. Essaie « tower », « rap » ou « aide ».</li>`;
+      setActive(0);
+    };
+    const open = () => {
+      if (dlg.open) return;
+      input.value = "";
+      render();
+      dlg.showModal();
+      input.focus();
+    };
+
+    input.addEventListener("input", render);
+    input.addEventListener("keydown", (e) => {
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && shown.length) {
+        e.preventDefault();
+        setActive((active + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % shown.length);
+      }
+      if (e.key === "Enter" && shown[active]) {
+        e.preventDefault();
+        $(`#pal-${active} a`, list).click();
+        dlg.close();
+      }
+    });
+    list.addEventListener("pointermove", (e) => {
+      const li = e.target.closest("[role=option]");
+      if (li) { const i = +li.id.slice(4); if (i !== active) setActive(i); }
+    });
+    list.addEventListener("click", (e) => { if (e.target.closest("a")) dlg.close(); });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+    document.addEventListener("keydown", (e) => {
+      const combo = e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey);
+      if (combo || (e.key === "/" && !isTyping(e.target))) {
+        e.preventDefault();
+        dlg.open ? dlg.close() : open();
+      }
+    });
+    $("[data-search]").addEventListener("click", open);
+  }
+
+  /* ---------- retour en haut ---------- */
+  function wireTop() {
+    const b = el("button", "totop glass", ICON.up);
+    b.type = "button";
+    b.setAttribute("aria-label", "Revenir en haut de la page");
+    body.append(b);
+    b.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+    const update = () => b.classList.toggle("is-on", scrollY > innerHeight * 1.1);
+    addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  /* ---------- code secret : ↑ ↑ ↓ ↓ ← → ← → B A ---------- */
+  function wireSecret() {
+    const seq = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+    let i = 0;
+    addEventListener("keydown", (e) => {
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      i = k === seq[i] ? i + 1 : k === seq[0] ? 1 : 0;
+      if (i === seq.length) { i = 0; spriteRain(); }
+    });
+    /* sur tactile : 5 appuis rapides sur le logo */
+    let taps = 0, timer = 0;
+    const mark = $(".brand__mark");
+    mark && mark.addEventListener("click", (e) => {
+      taps++;
+      clearTimeout(timer);
+      timer = setTimeout(() => { taps = 0; }, 600);
+      if (taps >= 5) { e.preventDefault(); taps = 0; spriteRain(); }
+      else if (taps > 1) e.preventDefault();
+    });
+  }
+
+  function spriteRain() {
+    toast("Code secret trouvé");
+    if (reduceMotion || $(".rain")) return;
+    const pool = games.flatMap((g) => g.gallery.map((s) => s.src));
+    const layer = el("div", "rain");
+    layer.setAttribute("aria-hidden", "true");
+    for (let k = 0; k < 40; k++) {
+      const img = el("img");
+      img.src = pool[k % pool.length];
+      img.alt = "";
+      img.style.left = Math.random() * 100 + "%";
+      img.style.width = 44 + Math.random() * 80 + "px";
+      img.style.animationDelay = Math.random() * 1.8 + "s";
+      img.style.animationDuration = 2.4 + Math.random() * 1.8 + "s";
+      img.style.setProperty("--spin", Math.round(Math.random() * 720 - 360) + "deg");
+      layer.append(img);
+    }
+    body.append(layer);
+    setTimeout(() => layer.remove(), 6500);
+  }
+
   /* ---------- démarrage ---------- */
   buildScene();
   buildNav();
   buildFooter();
   wireRandom();
+  wirePlayed();
+  buildPalette();
+  wireTop();
+  wireSecret();
 
   const bgSprites =
     page === "game" && gameBySlug(body.dataset.game)

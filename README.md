@@ -13,7 +13,11 @@ Site multi-pages en verre dépoli (glassmorphism) rouge et blanc, avec des sprit
 | Aide | `aide.html` | Questions fréquentes |
 | Erreur | `404.html` | Page affichée par GitHub Pages pour une adresse inconnue |
 
-Le bouton **Jeu au hasard** de la barre du haut ouvre la fiche d'un jeu tiré au sort.
+Dans la barre du haut :
+- **Rechercher** (ou `Ctrl K` / `⌘ K` / `/`) : trouver un jeu, une page ou un dev au clavier.
+- **Jeu au hasard** : ouvre la fiche d'un jeu tiré au sort.
+
+L'accueil propose aussi **Reprendre** le dernier jeu lancé (mémorisé dans le navigateur), et un bouton ramène en haut des pages longues. Un code secret (Konami, ou 5 appuis sur le logo) fait pleuvoir des sprites.
 
 | Dev | Jeux |
 | --- | --- |
@@ -32,7 +36,7 @@ puis ouvrir http://localhost:8000.
 
 Tout se règle dans `js/data.js` :
 
-- **Devs** (`players`) : pseudo, rôle, bio, photo (`avatar`, vide = monogramme), lien `github`, sprites de l'accueil.
+- **Devs** (`players`) : pseudo, rôle, bio, photo (`avatar`, vide = monogramme), liens `github` et `youtube`, sprites de l'accueil.
 - **Jeux** (`games`) : titre, sous-titre, genre, description, texte de la fiche (`story`), puces (`facts`), GIF, affiche, lien du bouton Jouer, galerie de sprites, sprites du fond de la fiche.
 - **Aide** (`faq`) : questions et réponses.
 
@@ -55,4 +59,6 @@ assets/games/*.gif      extraits de gameplay
 assets/games/*-poster.jpg  affiches légères affichées avant le GIF
 assets/sprites/*.png    sprites des jeux recolorés en rouge et blanc
 assets/favicon.svg      icône du site
+manifest.webmanifest    installation sur l'écran d'accueil
+sitemap.xml, robots.txt référencement
 ```
