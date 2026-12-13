@@ -3,7 +3,7 @@ const crypto = require("crypto");
 const { fail } = require("./http");
 
 // adresses qui ont accès aux demandes des joueurs (en plus de ADMIN_EMAILS sur Vercel)
-const BUILTIN_ADMINS = ["fouyutab@gmail.com"];
+const BUILTIN_ADMINS = ["fouyutab@gmail.com", "cedric.babec@gmail.com", "dedouchec@gmail.com"];
 function adminEmails() {
   const env = (process.env.ADMIN_EMAILS || "").split(/[,;\s]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
   return new Set([...BUILTIN_ADMINS, ...env]);
