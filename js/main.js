@@ -519,6 +519,8 @@
           ${p ? `<a class="devchip glass" href="devs.html#${p.id}"><img src="${esc(p.avatar)}" alt="" width="32" height="32"><span>Créé par <b>${esc(p.pseudo)}</b></span></a>` : ""}
         </div>
         <div class="ghero__media"></div>`;
+      // titres longs : on réduit la taille pour ne jamais couper le mot
+      if (g.title.length > 9) $(".ghero__title", hero).style.fontSize = `clamp(40px, ${Math.round(56 / g.title.length * 10) / 10}vw, 112px)`;
       const actions = $(".ghero__actions", hero);
       actions.append(playButton(g));
       const url = location.href.split("#")[0];

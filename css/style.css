@@ -464,7 +464,7 @@ main { position: relative; z-index: 1; flex: 1; }
 .stats b { font-size: 18px; font-weight: 600; color: var(--red); }
 
 /* ---------- 7. cartes de jeu ---------- */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); }
 
 .gcard {
   --rx: 0deg;
@@ -585,7 +585,7 @@ a.shot:hover img { transform: scale(1.04); }
 .crumbs { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); }
 .crumbs a { text-decoration: underline; text-decoration-color: rgba(11, 11, 12, 0.25); text-underline-offset: 4px; }
 .crumbs a:hover { text-decoration-color: var(--red); }
-.ghero__title { font-size: clamp(54px, 8vw, 128px); font-weight: 600; letter-spacing: -0.058em; line-height: 0.88; overflow-wrap: anywhere; }
+.ghero__title { font-size: clamp(54px, 8vw, 128px); font-weight: 600; letter-spacing: -0.058em; line-height: 0.88; overflow-wrap: break-word; }
 .ghero__sub { font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; color: var(--red); margin-top: -6px; }
 .ghero__desc { max-width: 50ch; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--ink-2); }
 .ghero__actions { display: flex; flex-wrap: wrap; gap: 10px; }

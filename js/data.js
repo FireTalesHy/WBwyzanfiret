@@ -42,11 +42,11 @@ window.SITE = {
       id: "firetaleshy",
       pseudo: "FireTalesHy",
       avatar: "assets/avatars/firetaleshy.jpg",
-      role: "Créateur de Pechadophin & Rap Manager",
-      bio: "Des dauphins qui prennent le pouvoir, un label de rap à faire grimper au classement : FireTalesHy mélange plateforme et gestion.",
+      role: "Créateur de Pechadophin, Rap Manager & CookFactory",
+      bio: "Des dauphins qui prennent le pouvoir, un label de rap à faire grimper au classement, un restaurant de cuisine du monde : FireTalesHy mélange plateforme et gestion.",
       github: "https://github.com/FireTalesHy",
       youtube: "https://www.youtube.com/@firetaleshioff",
-      games: ["pechadophin", "rapmanager"],
+      games: ["pechadophin", "rapmanager", "cookfactory"],
     },
   ],
 
@@ -147,12 +147,45 @@ window.SITE = {
         { src: "assets/sprites/rm-studio.png", name: "Le studio" },
       ],
     },
+    {
+      slug: "cookfactory",
+      title: "CookFactory",
+      subtitle: "Cuisine du monde",
+      genre: "Gestion de restaurant",
+      dev: "firetaleshy",
+      description:
+        "Ouvre ton restaurant de cuisine du monde : invente tes recettes, découvre les douze plats légendaires, monte ton équipe et tiens le service jusqu'à 23 h.",
+      story: [
+        "Tu reprends un petit restaurant. Dans le labo, tu composes tes plats : base, protéine, technique de cuisson, légumes, sauce et garnitures. Chaque recette reçoit une note, un nom et un prix conseillé.",
+        "Pendant le service, tout se joue en direct : les clients s'installent, les serveurs prennent les commandes, les cuisiniers passent du fourneau au grill. Douze recettes légendaires sont cachées, du pad thaï au bœuf bourguignon.",
+      ],
+      facts: ["72 ingrédients, 9 pays", "12 recettes légendaires", "Service en direct", "Plats animés en HD"],
+      gif: "assets/games/cookfactory.gif",
+      poster: "assets/games/cookfactory-poster.jpg",
+      url: "https://firetaleshy.github.io/CookFactory13/",
+      gallery: [
+        { src: "assets/sprites/cf-cook.png", name: "Cuisinier" },
+        { src: "assets/sprites/cf-waiter.png", name: "Serveuse" },
+        { src: "assets/sprites/cf-bar.png", name: "Barmaid" },
+        { src: "assets/sprites/cf-client.png", name: "Cliente" },
+        { src: "assets/sprites/cf-client-2.png", name: "Client" },
+        { src: "assets/sprites/cf-fourneau.png", name: "Fourneau" },
+        { src: "assets/sprites/cf-grill.png", name: "Grill" },
+        { src: "assets/sprites/cf-lanterne.png", name: "Lanterne" },
+      ],
+      sprites: [
+        { src: "assets/sprites/rouge/cf-cook.png", x: 6, y: 70, size: 110, depth: 30, rot: -6 },
+        { src: "assets/sprites/rouge/cf-fourneau.png", x: 94, y: 34, size: 120, depth: 40, rot: 6 },
+        { src: "assets/sprites/rouge/cf-waiter.png", x: 5, y: 26, size: 100, depth: 24, rot: 5 },
+        { src: "assets/sprites/rouge/cf-lanterne.png", x: 93, y: 80, size: 110, depth: 46, rot: -4 },
+      ],
+    },
   ],
 
   faq: [
     {
       q: "Faut-il installer quelque chose ?",
-      a: "Non. Les trois jeux se lancent directement dans le navigateur : le bouton Jouer ouvre le jeu dans un nouvel onglet.",
+      a: "Non. Tous les jeux se lancent directement dans le navigateur : le bouton Jouer ouvre le jeu dans un nouvel onglet.",
     },
     {
       q: "Les jeux sont-ils gratuits ?",
@@ -168,7 +201,7 @@ window.SITE = {
     },
     {
       q: "Qui a fait quoi ?",
-      a: "Wyzan a créé YokusoTD. FireTalesHy a créé Pechadophin et Rap Manager.",
+      a: "Wyzan a créé YokusoTD. FireTalesHy a créé Pechadophin, Rap Manager et CookFactory.",
     },
   ],
 };

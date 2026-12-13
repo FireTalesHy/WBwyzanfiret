@@ -18,8 +18,8 @@
   const ACH = [
     { id: "start", name: "Insérer une pièce", desc: "Visiter GameBank pour la première fois.", icon: "assets/sprites/pe-chest.png" },
     { id: "play", name: "Premier lancement", desc: "Lancer un jeu.", icon: "assets/sprites/pe-fisher.png" },
-    { id: "playall", name: "Touche-à-tout", desc: "Lancer les trois jeux.", icon: "assets/sprites/yk-samurai.png" },
-    { id: "fiches", name: "Collectionneur", desc: "Ouvrir les trois fiches de jeu.", icon: "assets/sprites/yk-mage.png" },
+    { id: "playall", name: "Touche-à-tout", desc: "Lancer tous les jeux.", icon: "assets/sprites/yk-samurai.png" },
+    { id: "fiches", name: "Collectionneur", desc: "Ouvrir toutes les fiches de jeu.", icon: "assets/sprites/yk-mage.png" },
     { id: "devs", name: "Rencontre", desc: "Passer sur la page Devs.", icon: "assets/sprites/rm-artist-3.png" },
     { id: "random", name: "Coup de dés", desc: "Utiliser Jeu au hasard.", icon: "assets/sprites/pe-dolphin.png" },
     { id: "search", name: "Éclaireur", desc: "Ouvrir la recherche.", icon: "assets/sprites/yk-spirit.png" },
