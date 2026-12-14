@@ -591,6 +591,24 @@
           <p>Gratuit, directement dans le navigateur. Rien à installer.</p></div>`;
       root.append(story);
 
+      // sections de présentation propres à un jeu (héros, biomes, points forts)
+      (g.showcase || []).forEach((sec, k) => {
+        const box = el("section", `showcase showcase--${sec.kind || "cards"}`);
+        box.setAttribute("aria-labelledby", `sc-${k}`);
+        box.innerHTML = `<div class="section-head"><h2 id="sc-${k}">${esc(sec.title)}</h2>${sec.intro ? `<p>${esc(sec.intro)}</p>` : ""}</div>
+          <ul class="showcase__grid">${sec.items.map((it) => `
+            <li class="showcase__item glass lit"${it.tag && /5★/.test(it.tag) ? ' data-tier="5"' : it.tag && /4★/.test(it.tag) ? ' data-tier="4"' : ""}>
+              ${it.img ? `<span class="showcase__art"><img src="${esc(it.img)}" alt="" loading="lazy"></span>` : ""}
+              <span class="showcase__body">
+                ${it.tag ? `<span class="showcase__tag">${esc(it.tag)}</span>` : ""}
+                <b>${esc(it.name)}</b>
+                ${it.sub ? `<small>${esc(it.sub)}</small>` : ""}
+                ${it.text ? `<span class="showcase__text">${esc(it.text)}</span>` : ""}
+              </span>
+            </li>`).join("")}</ul>`;
+        root.append(box);
+      });
+
       if (g.tips && g.tips.length) {
         const help = el("section", "guide");
         help.setAttribute("aria-labelledby", "guide-title");

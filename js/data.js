@@ -31,6 +31,13 @@ window.SITE = {
   /* jeux mis en avant en haut de l'accueil (section « À l'affiche ») */
   spotlight: [
     {
+      slug: "rifthunter",
+      theme: "rift",
+      kicker: "Nouveau · Roguelite façon gacha",
+      pitch: "Invoque tes héros, équipe tes reliques et survis aux vagues du Rift. Chaque partie fait monter ton rang de chasseur, chaque jour apporte ses missions et sa récompense de connexion.",
+      sprites: ["assets/sprites/rh-seraphine.png", "assets/sprites/rh-vex.png", "assets/sprites/rh-reine_givre.png", "assets/sprites/rh-kaelis.png"],
+    },
+    {
       slug: "yokusotd",
       theme: "oni",
       kicker: "Tower defense · Japon médiéval",
@@ -346,12 +353,54 @@ window.SITE = {
           "Les attaques des ennemis sont annoncées au sol (ligne, cône ou cercle orange) : quitte la zone avant qu'elle se remplisse.",
           "Utilise l'Onde tranchante (bouton ou Espace) pour nettoyer une ligne d'ennemis ; elle se recharge toute seule. Tu tires de loin : garde tes distances.",
         ] },
+        { title: "Pour avancer chaque jour", items: [
+          "Joue au moins une partie par jour : la première rapporte deux fois plus de cristaux, et la récompense de connexion grimpe jusqu'à 1 000 cristaux le 7e jour.",
+          "Les missions du jour s'affichent sur l'accueil : récupère-les dans « Missions » dès qu'elles brillent.",
+          "Garde tes cristaux pour la bannière vedette : si un 5★ n'est pas le héros vedette, le suivant l'est forcément.",
+          "Un héros de mêlée (Kaëlis, Brann, Séraphine, Vex) doit s'approcher pour frapper : équipe-lui des reliques de PV ou de réduction de dégâts.",
+        ] },
         { title: "Pour progresser", items: [
           "Dans « Deck favori », choisis jusqu'à 5 cartes : elles apparaissent plus souvent à chaque montée de niveau.",
           "Mise sur un build cohérent : Tir rapide pour la cadence, Multiflèche et Flèches perforantes pour toucher plusieurs ennemis, Orbe gardien pour te protéger.",
           "Ramasse les pièces et dépense-les dans « Améliorations » : de petits bonus permanents qui comptent sur la durée.",
           "Le compteur en haut à droite indique combien d'ennemis restent dans la vague ; sers-toi des blocs pour couper les tirs, et méfie-toi des spectres qui les traversent.",
         ] },
+      ],
+      showcase: [
+        {
+          title: "Les héros à invoquer",
+          intro: "Six héros, six armes. Le Veilleur t'accompagne dès le début ; les autres se recrutent à l'Invocation avec les cristaux gagnés en jouant.",
+          kind: "roster",
+          items: [
+            { img: "assets/sprites/rh-veilleur.png", name: "Le Veilleur", tag: "3★", sub: "Arc · Archer du Rift" },
+            { img: "assets/sprites/rh-kaelis.png", name: "Kaëlis", tag: "4★", sub: "Lame · se soigne en éliminant" },
+            { img: "assets/sprites/rh-nyra.png", name: "Nyra", tag: "4★", sub: "Bâton · projectiles chercheurs" },
+            { img: "assets/sprites/rh-brann.png", name: "Brann", tag: "4★", sub: "Marteau · frappe de zone" },
+            { img: "assets/sprites/rh-seraphine.png", name: "Séraphine", tag: "5★", sub: "Lance · coups critiques" },
+            { img: "assets/sprites/rh-vex.png", name: "Vex", tag: "5★", sub: "Faux · vol de vie" },
+          ],
+        },
+        {
+          title: "Quatre biomes",
+          intro: "Bats le premier boss d'un biome pour ouvrir le suivant. Plus c'est dur, plus les cristaux pleuvent.",
+          kind: "cards",
+          items: [
+            { img: "assets/games/rh-biome-cryptes.jpg", name: "Cryptes du Rift", tag: "Difficulté ×1", text: "Charognards, sorciers et le Gardien du Rift." },
+            { img: "assets/games/rh-biome-glacier.jpg", name: "Glacier d'Ombre", tag: "×1,3", text: "Loups de givre qui ralentissent et la Reine de givre." },
+            { img: "assets/games/rh-biome-forge.jpg", name: "Forge infernale", tag: "×1,65", text: "Flaques de lave, golems qui explosent et le Seigneur de la forge." },
+            { img: "assets/games/rh-biome-jardin.jpg", name: "Jardin putride", tag: "×2", text: "Spores toxiques, lianes-tourelles et la Mère-racine." },
+          ],
+        },
+        {
+          title: "Pourquoi tu vas revenir",
+          kind: "perks",
+          items: [
+            { name: "Invocation", tag: "✦", text: "Bannière vedette chaque semaine, 5★ garanti au 70e tirage. Aucun achat réel : tout se gagne en jouant." },
+            { name: "Rang de chasseur", tag: "⬢", text: "Chaque partie donne de l'XP ; chaque rang rapporte des cristaux." },
+            { name: "Missions et succès", tag: "📜", text: "Trois missions par jour, vingt succès, un calendrier de connexion jusqu'à 1 000 cristaux." },
+            { name: "Bonus du jour", tag: "🎁", text: "Ta première partie de la journée rapporte deux fois plus de cristaux." },
+          ],
+        },
       ],
       gif: "assets/games/rifthunter.gif",
       poster: "assets/games/rifthunter-poster.jpg",

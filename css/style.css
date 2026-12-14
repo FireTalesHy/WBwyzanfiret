@@ -1333,3 +1333,37 @@ body.has-modal { overflow: hidden; }
   .stage__media { order: -1; padding: 8% 6% 4%; }
   .stage__sprite { width: clamp(44px, 14vw, 80px) !important; }
 }
+
+
+/* ---------- scène « À l'affiche » : RIFT HUNTER ---------- */
+.stage--rift { background: radial-gradient(110% 90% at 82% 8%, rgba(255, 196, 74, 0.38), transparent 55%), radial-gradient(90% 80% at 5% 100%, rgba(150, 90, 255, 0.55), transparent 60%), linear-gradient(160deg, #1d0f3f, #0b0718 70%); }
+.stage--rift::before { background: repeating-conic-gradient(from 0deg at 72% 52%, rgba(255, 220, 140, 0.07) 0 6deg, transparent 6deg 18deg); animation: rift-spin 60s linear infinite; }
+.stage--rift::after { background: radial-gradient(circle at 72% 55%, transparent 0 32%, rgba(11, 7, 24, 0.55) 75%); }
+.stage--rift .stage__title { background: linear-gradient(180deg, #fff 25%, #ffd86a 60%, #ff8ad8); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px rgba(255, 196, 74, 0.35)); }
+.stage--rift .stage__kicker { background: linear-gradient(90deg, rgba(255, 196, 74, 0.35), rgba(255, 90, 209, 0.3)); }
+.stage--rift .play::before { background: linear-gradient(90deg, #8a5cf0, #ff5ad1); }
+.stage--rift .play:hover, .stage--rift .play:focus-visible { box-shadow: 0 0 0 6px rgba(198, 132, 255, 0.25), 0 20px 40px -12px rgba(138, 92, 240, 0.9); }
+.stage--rift .stage__sprite { image-rendering: pixelated; filter: drop-shadow(0 0 14px rgba(255, 196, 74, 0.45)); }
+@keyframes rift-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .stage--rift::before { animation: none; } }
+
+/* ---------- sections de présentation d'une fiche ---------- */
+.showcase__grid { display: grid; gap: clamp(10px, 1.4vw, 18px); margin: 0; padding: 0; list-style: none; }
+.showcase--roster .showcase__grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.showcase--cards .showcase__grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.showcase--perks .showcase__grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.showcase__item { display: grid; gap: 12px; padding: 16px; border-radius: var(--radius-xl); align-content: start; }
+.showcase__art { display: grid; place-items: center; border-radius: calc(var(--radius-xl) - 6px); overflow: hidden; background: rgba(0, 0, 0, 0.25); }
+.showcase--roster .showcase__art { height: 150px; background: radial-gradient(circle at 50% 70%, rgba(224, 36, 58, 0.25), transparent 70%); }
+.showcase--roster .showcase__art img { height: 128px; width: auto; image-rendering: pixelated; transition: transform 0.3s; }
+.showcase--roster .showcase__item:hover img { transform: translateY(-6px) scale(1.05); }
+.showcase--cards .showcase__art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.showcase__body { display: grid; gap: 4px; }
+.showcase__body b { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.showcase__body small { font-size: 14px; color: var(--ink-2); }
+.showcase__text { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.showcase__tag { justify-self: start; padding: 3px 10px; border-radius: 999px; background: rgba(224, 36, 58, 0.12); color: var(--red, #e0243a); font-size: 13px; font-weight: 600; }
+.showcase__item[data-tier="4"] .showcase__tag { background: rgba(150, 90, 255, 0.15); color: #7a3fe0; }
+.showcase__item[data-tier="5"] .showcase__tag { background: linear-gradient(90deg, #ffd86a, #ffb03a); color: #3a2404; }
+.showcase__item[data-tier="5"] { box-shadow: 0 0 0 2px rgba(255, 196, 74, 0.55), 0 18px 40px -20px rgba(255, 170, 40, 0.6); }
+.showcase--perks .showcase__tag { font-size: 20px; padding: 6px 12px; }
