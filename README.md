@@ -8,7 +8,7 @@ Site multi-pages en verre dépoli (glassmorphism) rouge et blanc, sur un fond de
 | --- | --- | --- |
 | Accueil | `index.html` | Présentation, cartes des jeux (l'extrait se lance au survol), les devs |
 | Jeux | `jeux.html` | Sélecteur : choisir un jeu, voir son extrait, jouer (lien direct : `jeux.html#rapmanager`) |
-| Fiche de jeu | `yokusotd.html`, `pechadophin.html`, `rapmanager.html`, `cookfactory.html` | Extrait, description, en bref, galerie de sprites, jeu précédent / suivant |
+| Fiche de jeu | `yokusotd.html`, `pechadophin.html`, `rapmanager.html`, `cookfactory.html`, `rifthunter.html` | Extrait, description, en bref, galerie de sprites, jeu précédent / suivant |
 | Devs | `devs.html` | Profils de Wyzan et FireTalesHy |
 | Aide | `aide.html` | Questions fréquentes |
 | Erreur | `404.html` | Page affichée par GitHub Pages pour une adresse inconnue |
@@ -26,7 +26,7 @@ L'accueil propose aussi **Reprendre** le dernier jeu lancé (mémorisé dans le 
 | Dev | Jeux |
 | --- | --- |
 | Wyzan | [YokusoTD](https://firetaleshy.github.io/YokusoTD/) |
-| FireTalesHy | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) · [CookFactory](https://firetaleshy.github.io/CookFactory13/) |
+| FireTalesHy | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) · [CookFactory](https://firetaleshy.github.io/CookFactory13/) · [RIFT HUNTER](https://firetaleshy.github.io/RiftHunter/) |
 
 ## Statistiques de visite (Vercel Web Analytics)
 
