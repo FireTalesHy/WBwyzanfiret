@@ -336,10 +336,10 @@ window.SITE = {
         "Un roguelite d'action dark fantasy vu du dessus : déplace-toi pour esquiver, immobilise-toi pour que le Veilleur tire tout seul à l'arc, et compose ton build de flèches carte après carte.",
       story: [
         "Tu incarnes le Veilleur, un archer jeté dans une arène sans fin. Tu te déplaces au joystick (ou à ZQSD) pour éviter les ennemis et leurs tirs ; dès que tu t'arrêtes, ton arc tire tout seul sur la cible la plus proche.",
-        "Chaque ennemi vaincu laisse de l'expérience. À chaque niveau, le combat se fige et tu choisis une carte parmi trois : commune, rare, épique ou légendaire. Multiflèche, flèches perforantes, tir dans toutes les directions, rafales, orbes gardiens... les cartes se cumulent et font naître des synergies.",
-        "La difficulté monte sans pause : tireurs, brutes, sorciers, élites, puis le Gardien du Rift, un boss qui charge, balaie et fait pleuvoir des projectiles. Une défaite ne coûte rien : tes pièces te servent à acheter des améliorations permanentes.",
+        "Chaque ennemi vaincu laisse de l'expérience. À chaque niveau, le combat se fige et tu choisis une carte parmi trois : commune, rare, épique ou légendaire. Multiflèche, flèches enflammées, électriques, explosives, rebondissantes, ricochets, flèches chercheuses... les cartes se cumulent et font naître des synergies.",
+        "Chaque manche enchaîne 5 vagues au nombre d'ennemis annoncé, dans une arène dont les blocs de pierre changent de place à chaque vague. Au bout, un boss t'attend : le Gardien du Rift, la Liche ou le Colosse de pierre. Une défaite ne coûte rien : tes pièces te servent à acheter des améliorations permanentes.",
       ],
-      facts: ["5 ennemis et un boss", "17 cartes à rangs, 4 raretés", "Deck favori de 5 cartes", "Mobile et ordinateur, installable"],
+      facts: ["Manches de 5 vagues + boss", "11 ennemis, 3 boss", "23 cartes à rangs", "Mobile et ordinateur, installable"],
       tips: [
         { title: "Pour bien débuter", items: [
           "Le Veilleur ne tire que lorsqu'il est immobile : bouge pour esquiver, arrête-toi pour tirer, et ne reste jamais planté dans une zone orange.",
@@ -350,7 +350,7 @@ window.SITE = {
           "Dans « Deck favori », choisis jusqu'à 5 cartes : elles apparaissent plus souvent à chaque montée de niveau.",
           "Mise sur un build cohérent : Tir rapide pour la cadence, Multiflèche et Flèches perforantes pour toucher plusieurs ennemis, Orbe gardien pour te protéger.",
           "Ramasse les pièces et dépense-les dans « Améliorations » : de petits bonus permanents qui comptent sur la durée.",
-          "Le boss arrive à 4 min 30 : attends la fin de ses attaques pour le punir, puis choisis ta relique.",
+          "Le compteur en haut à droite indique combien d'ennemis restent dans la vague ; sers-toi des blocs pour couper les tirs, et méfie-toi des spectres qui les traversent.",
         ] },
       ],
       gif: "assets/games/rifthunter.gif",
