@@ -336,10 +336,10 @@ window.SITE = {
         "Un roguelite d'action dark fantasy vu du dessus : déplace-toi pour esquiver, immobilise-toi pour que le Veilleur tire tout seul à l'arc, et compose ton build de flèches carte après carte.",
       story: [
         "Tu incarnes le Veilleur, un archer jeté dans une arène sans fin. Tu te déplaces au joystick (ou à ZQSD) pour éviter les ennemis et leurs tirs ; dès que tu t'arrêtes, ton arc tire tout seul sur la cible la plus proche.",
-        "Chaque ennemi vaincu laisse de l'expérience. À chaque niveau, le combat se fige et tu choisis une carte parmi trois : commune, rare, épique ou légendaire. Multiflèche, flèches enflammées, électriques, explosives, rebondissantes, ricochets, flèches chercheuses... les cartes se cumulent et font naître des synergies.",
+        "Chaque ennemi vaincu laisse de l'expérience. À chaque niveau, le combat se fige et tu choisis une carte parmi trois : commune, rare, épique ou légendaire. Multiflèche, flèches enflammées, électriques, explosives, ricochets... mais aussi du corps à corps qui agit tout seul : dagues qui tournent autour de toi, tourbillon d'acier, marteau sismique, faux du néant. Les rares cartes Mythiques déchaînent des effets dévastateurs, et les cartes Maudites offrent une puissance énorme contre un prix à payer.",
         "Chaque manche enchaîne 5 vagues au nombre d'ennemis annoncé, dans une arène dont les blocs de pierre changent de place à chaque vague. Au bout, un boss t'attend : le Gardien du Rift, la Liche ou le Colosse de pierre. Une défaite ne coûte rien : tes pièces te servent à acheter des améliorations permanentes.",
       ],
-      facts: ["Manches de 5 vagues + boss", "11 ennemis, 3 boss", "23 cartes à rangs", "Mobile et ordinateur, installable"],
+      facts: ["Manches de 5 vagues + boss", "11 ennemis, 3 boss", "32 cartes, raretés Mythique et Maudite", "Mobile et ordinateur, installable"],
       tips: [
         { title: "Pour bien débuter", items: [
           "Le Veilleur ne tire que lorsqu'il est immobile : bouge pour esquiver, arrête-toi pour tirer, et ne reste jamais planté dans une zone orange.",
