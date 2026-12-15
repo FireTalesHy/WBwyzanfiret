@@ -441,6 +441,8 @@ window.SITE = {
         { title: "Pour bien débuter", items: [
           "Génère, génère, génère : chaque nouveau pixel compte pour ta collection et pour la mosaïque de son monde.",
           "Achète d'abord la Vitesse et la Chance à l'Atelier, puis l'Auto-générateur (300 crédits) pour générer même les mains libres.",
+          "Surveille les pastilles sous le bouton : chaque 10e génération est un Roll chanceux (chance ×2), chaque 100e un Super roll (chance ×10).",
+          "Enchaîne les générations sans traîner pour faire monter ton combo : jusqu'à deux fois plus de crédits.",
           "Touche un pixel pour ouvrir sa fiche : tu y vois sa chance d'apparition, ses effets trouvés et ce qu'il faut pour le faire évoluer.",
         ] },
         { title: "Chaque jour", items: [
