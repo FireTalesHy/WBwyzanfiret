@@ -31,11 +31,11 @@ window.SITE = {
   /* jeux mis en avant en haut de l'accueil (section « À l'affiche ») */
   spotlight: [
     {
-      slug: "rifthunter",
-      theme: "rift",
-      kicker: "Nouveau · Roguelite façon gacha",
-      pitch: "Invoque tes héros, équipe tes reliques et survis aux vagues du Rift. Chaque partie fait monter ton rang de chasseur, chaque jour apporte ses missions et sa récompense de connexion.",
-      sprites: ["assets/sprites/rh-seraphine.png", "assets/sprites/rh-vex.png", "assets/sprites/rh-reine_givre.png", "assets/sprites/rh-kaelis.png"],
+      slug: "onepixel",
+      theme: "pixel",
+      kicker: "Nouveau · Collection et chance",
+      pitch: "Un seul pixel peut tout changer. Génère, regarde la roulette ralentir… et tombe peut-être sur un Transcendant, une chance sur 5 millions. 700 pixels à collectionner, des fusions, des combos et un classement mondial.",
+      sprites: ["assets/sprites/op-source.png", "assets/sprites/op-star.png", "assets/sprites/op-flame.png", "assets/sprites/op-neon.png"],
     },
     {
       slug: "yokusotd",
@@ -484,7 +484,7 @@ window.SITE = {
       ],
       gif: "assets/games/onepixel.gif",
       poster: "assets/games/onepixel-poster.jpg",
-      url: "https://firetaleshy.github.io/onepixel/",
+      url: "https://firetaleshy.github.io/OnePixel/",
       gallery: [
         { src: "assets/sprites/op-neon.png", name: "Néon Rose" },
         { src: "assets/sprites/op-frost.png", name: "Cristal Lavande" },

@@ -1347,6 +1347,19 @@ body.has-modal { overflow: hidden; }
 @keyframes rift-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .stage--rift::before { animation: none; } }
 
+/* ONE PIXEL : nuit néon, grille de pixels qui scintille, titre arc-en-ciel */
+.stage--pixel { background: radial-gradient(100% 90% at 85% 10%, rgba(255, 61, 242, 0.42), transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(33, 230, 255, 0.4), transparent 60%), linear-gradient(160deg, #150a35, #07060f 70%); }
+.stage--pixel::before { background: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 22px 22px; animation: pixel-drift 14s linear infinite; }
+.stage--pixel::after { background: radial-gradient(circle at 72% 55%, transparent 0 30%, rgba(7, 6, 15, 0.6) 78%); }
+.stage--pixel .stage__title { background: linear-gradient(90deg, #ff4d6d, #ffb347, #fff35c, #5cff9d, #4dd8ff, #8a6bff, #ff4dd8, #ff4d6d); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pixel-shine 4s linear infinite; filter: drop-shadow(0 0 18px rgba(255, 61, 242, 0.4)); }
+.stage--pixel .stage__kicker { background: linear-gradient(90deg, rgba(255, 61, 242, 0.35), rgba(33, 230, 255, 0.3)); }
+.stage--pixel .play::before { background: linear-gradient(90deg, #ff3df2, #8a3dff, #21e6ff); }
+.stage--pixel .play:hover, .stage--pixel .play:focus-visible { box-shadow: 0 0 0 6px rgba(255, 61, 242, 0.25), 0 20px 40px -12px rgba(138, 61, 255, 0.9); }
+.stage--pixel .stage__sprite { image-rendering: pixelated; filter: drop-shadow(0 0 16px rgba(124, 247, 255, 0.55)); }
+@keyframes pixel-drift { to { background-position: 22px 22px, 22px 22px; } }
+@keyframes pixel-shine { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .stage--pixel::before, .stage--pixel .stage__title { animation: none; } }
+
 /* ---------- sections de présentation d'une fiche ---------- */
 .showcase__grid { display: grid; gap: clamp(10px, 1.4vw, 18px); margin: 0; padding: 0; list-style: none; }
 .showcase--roster .showcase__grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }

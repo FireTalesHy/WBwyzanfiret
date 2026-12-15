@@ -26,7 +26,7 @@ L'accueil propose aussi **Reprendre** le dernier jeu lancé (mémorisé dans le 
 | Dev | Jeux |
 | --- | --- |
 | Wyzan | [YokusoTD](https://firetaleshy.github.io/YokusoTD/) |
-| FireTalesHy | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) · [CookFactory](https://firetaleshy.github.io/CookFactory13/) · [RIFT HUNTER](https://firetaleshy.github.io/RiftHunter/) · [ONE PIXEL](https://firetaleshy.github.io/onepixel/) |
+| FireTalesHy | [Pechadophin](https://pechadophin.vercel.app/) · [Rap Manager](https://firetaleshy.github.io/RapManager/) · [CookFactory](https://firetaleshy.github.io/CookFactory13/) · [RIFT HUNTER](https://firetaleshy.github.io/RiftHunter/) · [ONE PIXEL](https://firetaleshy.github.io/OnePixel/) |
 
 ## Statistiques de visite (Vercel Web Analytics)
 
