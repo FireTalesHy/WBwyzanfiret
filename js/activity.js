@@ -184,7 +184,7 @@
     const spot = new Set(((window.SITE && window.SITE.spotlight) || []).map((x) => x.slug));
     const total = Math.max(1, d.totals.plays);
     const rows = games.map((g, i) => ({ g, i, p: plays[g.slug] || 0, v: views[`${g.slug}.html`] || 0 }))
-      .sort((a, b) => b.p - a.p || b.v - a.v || b.i - a.i);
+;
     const max = Math.max(1, ...rows.map((r) => r.p));
     $("#act-cat").innerHTML = rows.map(({ g, p, v }) => `<article class="act-game">
       <img src="${esc(g.poster || g.cover || "")}" alt="" loading="lazy" width="96" height="54">
