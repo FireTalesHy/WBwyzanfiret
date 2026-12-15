@@ -5,6 +5,7 @@
 const kv = require("./_lib/kv");
 const { send, fail, body, ip, handler, str } = require("./_lib/http");
 const A = require("./_lib/auth");
+const opWeek = () => require("./onepixel").weekKey();
 
 const KEEP = 100 * 86400; // on garde 100 jours d'historique
 const LIVE = 5 * 60 * 1000; // « en ce moment » = vu dans les 5 dernières minutes
@@ -77,6 +78,11 @@ async function dashboard(req, res) {
     ["ZCOUNT", "users", String(from), "+inf"],
     ["ZCOUNT", "reqs", String(from), "+inf"],
     ["ZREVRANGE", "seen", "0", "19", "WITHSCORES"],
+    // ONE PIXEL : joueurs classés, comptes avec une sauvegarde en ligne, générations de la semaine, top 3
+    ["ZCARD", "op:lb:generations"],
+    ["SCARD", "op:saves"],
+    ["GET", `op:community:${opWeek()}`],
+    ["ZREVRANGE", "op:lb:rarest", "0", "2"],
   );
   const out = await kv.pipe(cmds);
 
@@ -104,6 +110,12 @@ async function dashboard(req, res) {
   const newAccounts = Number(out[k++]) || 0;
   const requests = Number(out[k++]) || 0;
   const seenRaw = out[k++] || [];
+  const op = { players: Number(out[k++]) || 0, saves: Number(out[k++]) || 0, week: opWeek(), community: Number(out[k++]) || 0, top: [] };
+  const opTop = out[k++] || [];
+  if (opTop.length) {
+    const profs = await kv.cmd("MGET", ...opTop.map((x) => `op:p:${x}`));
+    op.top = opTop.map((x, i) => { try { const p = JSON.parse(profs[i] || "null") || {}; return { name: p.name || "?", best: Number(p.best ?? -1), bestName: p.bestName || "" }; } catch { return { name: "?", best: -1, bestName: "" }; } });
+  }
 
   // comptes vus récemment : pseudo et date de la dernière visite
   const seen = [];
@@ -118,7 +130,7 @@ async function dashboard(req, res) {
     days: n, series, uniques, live, accounts, newAccounts, requests,
     totals: { views: series.reduce((a, b) => a + b.views, 0), plays: series.reduce((a, b) => a + b.plays, 0) },
     pages: top(sum.pages), games: top(sum.games), refs: top(sum.refs), devices: sum.devices, hours: sum.hours,
-    seen,
+    seen, onepixel: op,
   });
 }
 

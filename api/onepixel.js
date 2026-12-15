@@ -96,7 +96,7 @@ async function cloudSave(req, res, b) {
   const base = Math.floor(Number(b.base)) || 0;
   if (cur && cur.at !== base && !b.force) return send(res, 409, { error: "Ta progression a changé sur un autre appareil.", save: cur.save, at: cur.at });
   const at = Math.max(Date.now(), (cur?.at || 0) + 1);
-  await kv.cmd("SET", k, JSON.stringify({ at, save }));
+  await kv.pipe([["SET", k, JSON.stringify({ at, save })], ["SADD", "op:saves", k.slice(8)]]);
   send(res, 200, { ok: true, at });
 }
 
@@ -152,4 +152,5 @@ module.exports = handler(async (req, res) => {
   }
   throw fail(400, "Requête inconnue.");
 });
+module.exports.weekKey = weekKey;
 module.exports.weekKey = weekKey;

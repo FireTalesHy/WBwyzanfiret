@@ -89,6 +89,8 @@
     bars("#act-dev", [["Ordinateur", dev.desktop || 0], ["Mobile et tablette", dev.mobile || 0]].filter((x) => x[1] > 0), "Aucune visite sur la période.", true);
     hours(d.hours);
     seen(d.seen);
+    catalog(d);
+    onepixel(d.onepixel);
   }
 
   // liste classée : barres horizontales, une seule couleur (une seule série)
@@ -173,6 +175,39 @@
         <span class="act-hours__bar${i === peak && v ? " is-peak" : ""}" style="height:${v ? Math.max(3, (v / max) * 100) : 0}%"></span></div>`).join("")}</div>
       <div class="act-hours__axis" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
       ${Math.max(...h) ? `<p class="muted">Le plus de monde vers <b>${peak} h</b>.</p>` : ""}`;
+  }
+
+  // une carte par jeu du catalogue, même sans partie (un nouveau jeu apparaît tout de suite)
+  function catalog(d) {
+    const plays = Object.fromEntries(d.games.map((x) => [x.key, x.value]));
+    const views = Object.fromEntries(d.pages.map((x) => [x.key, x.value]));
+    const spot = new Set(((window.SITE && window.SITE.spotlight) || []).map((x) => x.slug));
+    const total = Math.max(1, d.totals.plays);
+    const rows = games.map((g, i) => ({ g, i, p: plays[g.slug] || 0, v: views[`${g.slug}.html`] || 0 }))
+      .sort((a, b) => b.p - a.p || b.v - a.v || b.i - a.i);
+    const max = Math.max(1, ...rows.map((r) => r.p));
+    $("#act-cat").innerHTML = rows.map(({ g, p, v }) => `<article class="act-game">
+      <img src="${esc(g.poster || g.cover || "")}" alt="" loading="lazy" width="96" height="54">
+      <div class="act-game__body">
+        <b>${esc(g.title)}${spot.has(g.slug) ? ' <em class="act-tag">À l\'affiche</em>' : ""}</b>
+        <small>${esc(g.genre || "")}</small>
+        <span class="act-bars__track" aria-hidden="true"><span style="width:${p ? Math.max(2, (p / max) * 100) : 0}%"></span></span>
+      </div>
+      <div class="act-game__nums"><span><strong>${fmt(p)}</strong> parties${p ? ` · ${Math.round((p / total) * 100)} %` : ""}</span><span>${fmt(v)} visites de la fiche</span>
+        <a href="${esc(g.url)}" target="_blank" rel="noopener">Ouvrir le jeu ↗</a></div>
+    </article>`).join("") || `<p class="muted act-empty">Aucun jeu dans le catalogue.</p>`;
+  }
+
+  const OP_RAR = ["Commun", "Peu commun", "Rare", "Épique", "Légendaire", "Mythique", "Divin", "Transcendant", "Céleste", "Astral", "Cosmique", "Éternel", "Primordial", "Infini", "ONE", "Paradoxe", "Multivers", "Néant Absolu", "OMÉGA", "AU-DELÀ"];
+  function onepixel(op) {
+    const box = $("#act-op");
+    if (!op) { box.innerHTML = `<p class="muted act-empty">Pas encore de données.</p>`; return; }
+    box.innerHTML = `<div class="act-op__nums">
+        <div><b>${fmt(op.players)}</b><span>joueurs au classement</span></div>
+        <div><b>${fmt(op.saves)}</b><span>comptes avec une sauvegarde en ligne</span></div>
+        <div><b>${fmt(op.community)}</b><span>pixels générés cette semaine (${esc(op.week)})</span></div>
+      </div>
+      ${op.top.length ? `<h3>Pixels les plus rares</h3><ol class="act-op__top">${op.top.map((t) => `<li><b>${esc(t.name)}</b> <span>${esc(OP_RAR[t.best] || "—")}${t.bestName ? ` · ${esc(t.bestName)}` : ""}</span></li>`).join("")}</ol>` : '<p class="muted">Personne au classement pour l\'instant.</p>'}`;
   }
 
   function seen(list) {
