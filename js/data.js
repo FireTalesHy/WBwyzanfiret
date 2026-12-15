@@ -68,11 +68,11 @@ window.SITE = {
       id: "firetaleshy",
       pseudo: "FireTalesHy",
       avatar: "assets/avatars/firetaleshy.jpg",
-      role: "Pechadophin, Rap Manager, CookFactory, RIFT HUNTER & YokusoTD",
+      role: "Pechadophin, Rap Manager, CookFactory, RIFT HUNTER, ONE PIXEL & YokusoTD",
       bio: "Des dauphins qui prennent le pouvoir, un label de rap à faire grimper au classement, un restaurant de cuisine du monde : FireTalesHy mélange plateforme et gestion.",
       github: "https://github.com/FireTalesHy",
       youtube: "https://www.youtube.com/@firetaleshioff",
-      games: ["yokusotd", "pechadophin", "rapmanager", "cookfactory", "rifthunter"],
+      games: ["yokusotd", "pechadophin", "rapmanager", "cookfactory", "rifthunter", "onepixel"],
     },
     {
       id: "sacha9214",
@@ -422,6 +422,84 @@ window.SITE = {
         { src: "assets/sprites/rouge/rh-reine_givre.png", x: 93, y: 80, size: 110, depth: 46, rot: -4 },
       ],
     },
+    {
+      slug: "onepixel",
+      title: "ONE PIXEL",
+      subtitle: "Beyond the Color",
+      genre: "Collection",
+      dev: "firetaleshy",
+      team: [{ id: "firetaleshy", role: "dev" }],
+      description:
+        "Un jeu de collection où un seul pixel peut tout changer : génère des pixels, découvre les 300 espèces des cinq mondes numériques, fusionne-les, fais-les évoluer et grimpe au classement mondial.",
+      story: [
+        "Appuie sur Générer : un pixel apparaît, avec sa couleur, son type, son effet et sa rareté. La plupart sont communs ; certains n'apparaissent qu'une fois sur 5 000, 50 000… ou 5 millions. Plus il est rare, plus sa révélation est spectaculaire.",
+        "Chaque découverte reconstruit une case de la mosaïque de son monde : Digital City, Frozen Core, Inferno, Deep Space et Ancient Code. Complète un monde pour ouvrir le suivant et gagner de la chance pour toujours.",
+        "Recycle tes doublons en crédits et en fragments, améliore ton générateur à l'Atelier, fusionne tes pixels (3 rouges donnent du Magma, Magma et Glace donnent de la Vapeur…) et fais-les évoluer jusqu'au stade Absolu. Puis montre ta vitrine de 10 pixels dans le classement en ligne.",
+      ],
+      facts: ["300 pixels, 8 raretés", "20 fusions, 8 anomalies", "5 mondes à reconstruire", "Classement mondial"],
+      tips: [
+        { title: "Pour bien débuter", items: [
+          "Génère, génère, génère : chaque nouveau pixel compte pour ta collection et pour la mosaïque de son monde.",
+          "Achète d'abord la Vitesse et la Chance à l'Atelier, puis l'Auto-générateur (300 crédits) pour générer même les mains libres.",
+          "Touche un pixel pour ouvrir sa fiche : tu y vois sa chance d'apparition, ses effets trouvés et ce qu'il faut pour le faire évoluer.",
+        ] },
+        { title: "Chaque jour", items: [
+          "Regarde l'onglet Défis : une chasse aux couleurs (5 pixels d'une couleur), un défi de fusion et le pixel du jour, qui n'existe que ce jour-là.",
+          "Joue le week-end : le Lucky Weekend double toutes les chances de rareté le samedi et le dimanche.",
+          "Chaque génération compte pour l'objectif communautaire de la semaine ; s'il est atteint, tout le monde gagne +25 % de chance.",
+        ] },
+        { title: "Pour progresser", items: [
+          "Ne recycle pas tout : un pixel a besoin de 5, 15 puis 40 exemplaires pour évoluer. Le bouton Recycler les doublons ne touche qu'aux communs, peu communs et rares.",
+          "Une fusion ratée ne coûte rien et donne un indice : teste des combinaisons de couleurs, de types et même d'anomalies.",
+          "Le Détecteur d'anomalies rend les pixels « bugués » plus fréquents : ils valent cinq fois plus et servent aux recettes secrètes.",
+          "Les paliers de 25, 50, 75 et 100 % d'un monde donnent de la chance permanente : vise-les avant de changer de monde.",
+        ] },
+      ],
+      showcase: [
+        {
+          title: "Huit raretés",
+          intro: "Les chances de base. La Chance de l'Atelier, les mondes reconstruits et le Lucky Weekend les améliorent.",
+          kind: "perks",
+          items: [
+            { name: "Commun · Peu commun", tag: "1/2 · 1/10", text: "La base de ta collection et de tes fragments." },
+            { name: "Rare · Épique", tag: "1/50 · 1/500", text: "Les premiers frissons : halo de couleur et écran qui tremble." },
+            { name: "Légendaire · Mythique", tag: "1/5 k · 1/50 k", text: "Révélation plein écran, rayons et cadre arc-en-ciel." },
+            { name: "Divin · Transcendant", tag: "1/500 k · 1/5 M", text: "Les pixels les plus rares du jeu, en tête du classement." },
+          ],
+        },
+        {
+          title: "Quelques pixels",
+          kind: "roster",
+          items: [
+            { img: "assets/sprites/op-neon.png", name: "Néon Rose", tag: "Légendaire", sub: "Digital City" },
+            { img: "assets/sprites/op-frost.png", name: "Cristal Lavande", tag: "Épique", sub: "Frozen Core · Ascendant" },
+            { img: "assets/sprites/op-flame.png", name: "Grand Feu Or", tag: "Mythique", sub: "Inferno" },
+            { img: "assets/sprites/op-star.png", name: "Vide Prime Sidéral", tag: "Divin", sub: "Deep Space" },
+            { img: "assets/sprites/op-source.png", name: "Pixel Source", tag: "Transcendant", sub: "1 chance sur 5 millions" },
+            { img: "assets/sprites/op-magma.png", name: "Pixel de Magma", tag: "Fusion", sub: "3 pixels rouges" },
+          ],
+        },
+      ],
+      gif: "assets/games/onepixel.gif",
+      poster: "assets/games/onepixel-poster.jpg",
+      url: "https://firetaleshy.github.io/onepixel/",
+      gallery: [
+        { src: "assets/sprites/op-neon.png", name: "Néon Rose" },
+        { src: "assets/sprites/op-frost.png", name: "Cristal Lavande" },
+        { src: "assets/sprites/op-flame.png", name: "Grand Feu Or" },
+        { src: "assets/sprites/op-star.png", name: "Vide Prime Sidéral" },
+        { src: "assets/sprites/op-rune.png", name: "Rune Topaze" },
+        { src: "assets/sprites/op-source.png", name: "Pixel Source" },
+        { src: "assets/sprites/op-magma.png", name: "Pixel de Magma" },
+        { src: "assets/sprites/op-anomaly.png", name: "Anomalie multiple" },
+      ],
+      sprites: [
+        { src: "assets/sprites/rouge/op-source.png", x: 6, y: 72, size: 100, depth: 30, rot: -5 },
+        { src: "assets/sprites/rouge/op-star.png", x: 94, y: 32, size: 120, depth: 42, rot: 5 },
+        { src: "assets/sprites/rouge/op-neon.png", x: 5, y: 26, size: 90, depth: 24, rot: 6 },
+        { src: "assets/sprites/rouge/op-magma.png", x: 93, y: 80, size: 100, depth: 46, rot: -4 },
+      ],
+    },
   ],
 
   faq: [
@@ -451,7 +529,7 @@ window.SITE = {
     },
     {
       q: "Qui a fait quoi ?",
-      a: "YokusoTD a été fait par Wyzan et FireTalesHy. Pechadophin est de FireTalesHy, avec l'aide de sacha9214 et cocobat. Rap Manager est de FireTalesHy, avec l'aide de Wyzan et cocobat. CookFactory et RIFT HUNTER sont de FireTalesHy.",
+      a: "YokusoTD a été fait par Wyzan et FireTalesHy. Pechadophin est de FireTalesHy, avec l'aide de sacha9214 et cocobat. Rap Manager est de FireTalesHy, avec l'aide de Wyzan et cocobat. CookFactory, RIFT HUNTER et ONE PIXEL sont de FireTalesHy.",
     },
   ],
 };
