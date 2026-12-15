@@ -430,13 +430,13 @@ window.SITE = {
       dev: "firetaleshy",
       team: [{ id: "firetaleshy", role: "dev" }],
       description:
-        "Un jeu de collection où un seul pixel peut tout changer : génère des pixels, découvre les 300 espèces des cinq mondes numériques, fusionne-les, fais-les évoluer et grimpe au classement mondial.",
+        "Un jeu de collection où un seul pixel peut tout changer : génère des pixels, découvre les 700 espèces des cinq mondes numériques, fusionne-les, fais-les évoluer et grimpe au classement mondial.",
       story: [
-        "Appuie sur Générer : un pixel apparaît, avec sa couleur, son type, son effet et sa rareté. La plupart sont communs ; certains n'apparaissent qu'une fois sur 5 000, 50 000… ou 5 millions. Plus il est rare, plus sa révélation est spectaculaire.",
+        "Appuie sur Générer : les pixels défilent, ralentissent… et s'arrêtent sur le tien, avec sa couleur, sa forme, son effet et sa rareté. La plupart sont communs ; certains n'apparaissent qu'une fois sur 5 000, 50 000… ou 5 millions. Plus il est rare, plus sa révélation est spectaculaire : montée de rareté palier par palier, ondes de choc, pluie de pièces, feux d'artifice, saut hyperspatial.",
         "Chaque découverte reconstruit une case de la mosaïque de son monde : Digital City, Frozen Core, Inferno, Deep Space et Ancient Code. Complète un monde pour ouvrir le suivant et gagner de la chance pour toujours.",
         "Recycle tes doublons en crédits et en fragments, améliore ton générateur à l'Atelier, fusionne tes pixels (3 rouges donnent du Magma, Magma et Glace donnent de la Vapeur…) et fais-les évoluer jusqu'au stade Absolu. Puis montre ta vitrine de 10 pixels dans le classement en ligne.",
       ],
-      facts: ["300 pixels, 8 raretés", "20 fusions, 8 anomalies", "5 mondes à reconstruire", "Classement mondial"],
+      facts: ["700 pixels, 8 raretés", "20 fusions, 8 anomalies", "5 mondes à reconstruire", "Classement mondial"],
       tips: [
         { title: "Pour bien débuter", items: [
           "Génère, génère, génère : chaque nouveau pixel compte pour ta collection et pour la mosaïque de son monde.",
@@ -450,7 +450,7 @@ window.SITE = {
         ] },
         { title: "Pour progresser", items: [
           "Ne recycle pas tout : un pixel a besoin de 5, 15 puis 40 exemplaires pour évoluer. Le bouton Recycler les doublons ne touche qu'aux communs, peu communs et rares.",
-          "Une fusion ratée ne coûte rien et donne un indice : teste des combinaisons de couleurs, de types et même d'anomalies.",
+          "Au labo, les ingrédients grisés ne peuvent mener à aucune recette avec ta sélection : suis ceux qui restent en couleur. Une fusion ratée ne coûte rien et donne un indice.",
           "Le Détecteur d'anomalies rend les pixels « bugués » plus fréquents : ils valent cinq fois plus et servent aux recettes secrètes.",
           "Les paliers de 25, 50, 75 et 100 % d'un monde donnent de la chance permanente : vise-les avant de changer de monde.",
         ] },

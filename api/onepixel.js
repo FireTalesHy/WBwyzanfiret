@@ -41,7 +41,7 @@ function clean(b) {
   });
   return {
     name, best, bestId: PIXEL.test(String(b.bestId || "")) ? b.bestId : "", bestName: str(b.bestName, 40),
-    gens: int(b.gens, 1e9), collection: int(b.collection, 400), unique: int(b.unique, 300), evolved: int(b.evolved, 1200),
+    gens: int(b.gens, 1e9), collection: int(b.collection, 800), unique: int(b.unique, 700), evolved: int(b.evolved, 2400),
     recipes: int(b.recipes, 50), anomalies: int(b.anomalies, 8), worlds: Math.max(1, int(b.worlds, 5)), badges: int(b.badges, 60),
     playtime: int(b.playtime, 1e9), showcase, updated: Date.now(),
   };
