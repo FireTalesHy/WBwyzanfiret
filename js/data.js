@@ -434,7 +434,7 @@ window.SITE = {
       story: [
         "Appuie sur Générer : les pixels défilent, ralentissent… et s'arrêtent sur le tien, avec sa couleur, sa forme, son effet et sa rareté. La plupart sont communs ; certains n'apparaissent qu'une fois sur 5 000, 50 000… ou 5 millions. Plus il est rare, plus sa révélation est spectaculaire : montée de rareté palier par palier, ondes de choc, pluie de pièces, feux d'artifice, saut hyperspatial.",
         "Chaque découverte reconstruit une case de la mosaïque de son monde : Digital City, Frozen Core, Inferno, Deep Space et Ancient Code. Complète un monde pour ouvrir le suivant et gagner de la chance pour toujours.",
-        "Recycle tes doublons en crédits et en fragments, améliore ton générateur à l'Atelier, fusionne tes pixels (3 rouges donnent du Magma, Magma et Glace donnent de la Vapeur…) et fais-les évoluer jusqu'au stade Absolu. Puis montre ta vitrine de 10 pixels dans le classement en ligne.",
+        "Recycle tes doublons en crédits et en fragments, améliore ton générateur à l'Atelier, fusionne tes pixels (3 rouges donnent du Magma, Magma et Glace donnent de la Vapeur…) et fais-les évoluer jusqu'au stade Absolu. Puis montre ta vitrine de 10 pixels dans le classement en ligne. Le site du jeu (firetaleshy.github.io/OnePixel) propose même une démo à essayer avant de jouer.",
       ],
       facts: ["700 pixels, 8 raretés", "20 fusions, 8 anomalies", "5 mondes à reconstruire", "Classement mondial"],
       tips: [
@@ -484,7 +484,7 @@ window.SITE = {
       ],
       gif: "assets/games/onepixel.gif",
       poster: "assets/games/onepixel-poster.jpg",
-      url: "https://firetaleshy.github.io/OnePixel/",
+      url: "https://firetaleshy.github.io/OnePixel/play/",
       gallery: [
         { src: "assets/sprites/op-neon.png", name: "Néon Rose" },
         { src: "assets/sprites/op-frost.png", name: "Cristal Lavande" },
