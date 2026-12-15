@@ -33,7 +33,7 @@ function weekKey(d = new Date()) {
 /** Nettoie et borne tout ce qui vient du jeu. */
 function clean(b) {
   const name = str(b.name, 20).replace(/[\u0000-\u001f<>]/g, "") || "Explorateur";
-  const best = Math.min(7, Math.max(-1, Math.floor(Number(b.best)) || -1));
+  const best = Math.min(14, Math.max(-1, Math.floor(Number(b.best)) || -1)); // 15 raretés (0 à 14)
   const showcase = Array.from({ length: 10 }, (_, i) => {
     const x = Array.isArray(b.showcase) ? b.showcase[i] : null;
     if (!x || !PIXEL.test(String(x.s || ""))) return null;
@@ -41,14 +41,14 @@ function clean(b) {
   });
   return {
     name, best, bestId: PIXEL.test(String(b.bestId || "")) ? b.bestId : "", bestName: str(b.bestName, 40),
-    gens: int(b.gens, 1e9), collection: int(b.collection, 800), unique: int(b.unique, 700), evolved: int(b.evolved, 2400),
-    recipes: int(b.recipes, 50), anomalies: int(b.anomalies, 8), worlds: Math.max(1, int(b.worlds, 5)), badges: int(b.badges, 60),
+    gens: int(b.gens, 1e9), collection: int(b.collection, 1e9), unique: int(b.unique, 1e6), evolved: int(b.evolved, 1e9), level: int(b.level, 1e4),
+    recipes: int(b.recipes, 1e9), anomalies: int(b.anomalies, 8), worlds: Math.max(1, int(b.worlds, 5)), badges: int(b.badges, 60),
     playtime: int(b.playtime, 1e9), showcase, updated: Date.now(),
   };
 }
 
 const scores = (p) => ({
-  rarest: p.best >= 0 ? p.best * 1000 + p.unique : 0, // à rareté égale, la plus grande collection passe devant
+  rarest: p.best >= 0 ? p.best * 1e9 + Math.min(p.collection, 1e9 - 1) : 0, // à rareté égale, le plus de pixels Rare ou mieux passe devant
   collection: p.collection, evolved: p.evolved, recipes: p.recipes, generations: p.gens,
 });
 
