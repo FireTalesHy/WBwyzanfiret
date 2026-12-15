@@ -34,7 +34,7 @@ window.SITE = {
       slug: "onepixel",
       theme: "pixel",
       kicker: "Nouveau · Pixels infinis",
-      pitch: "Un seul pixel peut tout changer, et il en existe une infinité. Frappe avec ta pioche, espère le coup critique ou l'éclipse, regarde les pixels défiler, et vise les 50 légendes jusqu'au pixel ONE.",
+      pitch: "Un seul pixel peut tout changer, et il en existe une infinité. Frappe avec ta pioche, espère le coup critique ou l'éclipse, regarde les pixels défiler, et vise les 55 légendes, jusqu'au pixel AU-DELÀ (1 sur 1 quadrillion).",
       sprites: ["assets/sprites/op-one.png", "assets/sprites/op-ouroboros.png", "assets/sprites/op-pick-neon.png", "assets/sprites/op-chronos.png"],
     },
     {
@@ -430,13 +430,13 @@ window.SITE = {
       dev: "firetaleshy",
       team: [{ id: "firetaleshy", role: "dev" }],
       description:
-        "Un jeu de collection où chaque pixel est généré pour toi seul : une infinité de pixels, 15 raretés, 30 pioches, des frappes critiques et des événements aléatoires pour la chance, et 50 légendes à trouver jusqu'au pixel ONE.",
+        "Un jeu de collection où chaque pixel est généré pour toi seul : une infinité de pixels, 20 raretés, 38 pioches, des frappes critiques et des événements aléatoires pour la chance, et 55 légendes à trouver jusqu'au pixel AU-DELÀ.",
       story: [
         "Appuie sur Générer : ta pioche frappe, les pixels défilent, ralentissent… et la rareté du tien claque en grand à l'écran. Sa silhouette, sa texture, ses couleurs et son nom sont tirés d'une graine : il en existe une infinité, tous différents.",
-        "Quinze raretés, du Commun (1 sur 2) au Transcendant (1 sur 750 000), puis Céleste, Astral, Cosmique, Éternel, Primordial, Infini et ONE (1 sur 10 000 milliards). Au-delà de Transcendant, il n'existe que 50 pixels, nommés et toujours identiques : les légendes du Panthéon.",
-        "Ta chance, c'est ta pioche (trente pioches, du bois à la Pioche ONE ×50 milliards) multipliée par la frappe de chaque tirage, jusqu'au méga critique ×25, et par les événements surprises : pluie de chance, filon doré, éclipse, pluie de météorites, alignement cosmique. Fusionne 4 pixels pour en obtenir un nouveau (4 de la même rareté montent d'un cran), garde tes favoris, remplis ta vitrine et grimpe au classement mondial. Le site du jeu (firetaleshy.github.io/OnePixel) propose une démo.",
+        "Vingt raretés, du Commun (1 sur 2) au Transcendant (1 sur 750 000), puis Céleste, Astral, Cosmique, Éternel, Primordial, Infini, ONE (1 sur 10 000 milliards)… et cinq raretés absolues, Paradoxe, Multivers, Néant Absolu, OMÉGA et AU-DELÀ (1 sur 1 quadrillion), où la réalité se fissure à l'écran. Au-delà de Transcendant, il n'existe que 55 pixels, nommés et toujours identiques : les légendes du Panthéon.",
+        "Ta chance, c'est ta pioche (38 pioches, du bois à la Pioche AU-DELÀ) multipliée par la frappe de chaque tirage, jusqu'au méga critique ×25, et par les événements surprises : pluie de chance, filon doré, éclipse, pluie de météorites, alignement cosmique. Fusionne 4 pixels pour en obtenir un nouveau (4 de la même rareté montent d'un cran), garde tes favoris, remplis ta vitrine et grimpe au classement mondial. Le site du jeu (firetaleshy.github.io/OnePixel) propose une démo.",
       ],
-      facts: ["Pixels infinis", "15 raretés, 50 légendes", "Frappes et événements", "Classement mondial"],
+      facts: ["Pixels infinis", "20 raretés, 55 légendes", "Frappes et événements", "Classement mondial"],
       tips: [
         { title: "Pour bien débuter", items: [
           "Génère sans t'arrêter : chaque pixel rapporte des crédits, plus il est rare plus il vaut cher.",
@@ -459,11 +459,12 @@ window.SITE = {
       ],
       showcase: [
         {
-          title: "Quinze raretés",
+          title: "Vingt raretés",
           intro: "Les chances avec la pioche de départ. Ta pioche les multiplie toutes, à chaque tirage.",
           kind: "perks",
           items: [
-            { name: "ONE · Infini · Primordial", tag: "1/10 T · 1/750 Md", text: "Les 6 pixels les plus rares du jeu, tous des légendes." },
+            { name: "AU-DELÀ · OMÉGA · Néant Absolu · Multivers · Paradoxe", tag: "1/1 Sp → 1/1 Qa", text: "Les raretés absolues : la réalité se fissure, un seul pixel chacune." },
+            { name: "ONE · Infini · Primordial", tag: "1/10 T · 1/750 Md", text: "ONE, Ouroboros, Genèse… les légendes des origines." },
             { name: "Éternel · Cosmique · Astral · Céleste", tag: "1/7,5 Md → 1/7,5 M", text: "44 autres légendes, nommées et uniques." },
             { name: "Transcendant · Divin · Mythique", tag: "1/750 000 → 1/15 000", text: "Saut hyperspatial, plumes divines, rayons arc-en-ciel." },
             { name: "Légendaire → Commun", tag: "1/2 000 → 1/2", text: "La base infinie de ta collection." },
@@ -473,8 +474,8 @@ window.SITE = {
           title: "Quelques légendes et pixels",
           kind: "roster",
           items: [
-            { img: "assets/sprites/op-one.png", name: "ONE", tag: "ONE", sub: "Légende 1 / 50" },
-            { img: "assets/sprites/op-ouroboros.png", name: "Ouroboros", tag: "Infini", sub: "Légende 2 / 50" },
+            { img: "assets/sprites/op-one.png", name: "ONE", tag: "ONE", sub: "Légende 6 / 55" },
+            { img: "assets/sprites/op-ouroboros.png", name: "Ouroboros", tag: "Infini", sub: "Légende 7 / 55" },
             { img: "assets/sprites/op-chronos.png", name: "Chronos", tag: "Éternel", sub: "Légende" },
             { img: "assets/sprites/op-orion.png", name: "Orion", tag: "Astral", sub: "Légende" },
             { img: "assets/sprites/op-transcendant.png", name: "Ω Rivtayx", tag: "Transcendant", sub: "Généré" },
@@ -487,11 +488,12 @@ window.SITE = {
           items: [
             { img: "assets/sprites/op-pick-or.png", name: "Pioche en or", tag: "×5", sub: "2 500 crédits" },
             { img: "assets/sprites/op-pick-neon.png", name: "Pioche néon", tag: "×100", sub: "100 000 crédits" },
-            { img: "assets/sprites/op-pick-one.png", name: "Pioche ONE", tag: "×50 Md", sub: "La dernière" },
+            { img: "assets/sprites/op-pick-one.png", name: "Pioche ONE", tag: "×50 Md", sub: "Puis 8 pioches absolues" },
           ],
         },
       ],
       gif: "assets/games/onepixel.gif",
+      video: "assets/games/onepixel.mp4",
       poster: "assets/games/onepixel-poster.jpg",
       url: "https://firetaleshy.github.io/OnePixel/play/",
       gallery: [

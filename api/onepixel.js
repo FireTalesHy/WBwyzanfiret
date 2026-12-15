@@ -5,9 +5,15 @@
 //  POST { action: "gen", n } : ajoute des générations au compteur communautaire de la semaine.
 //  GET  ?board=rarest|collection|evolved|recipes|generations[&me=id] : top 50 (+ ton rang)
 //  GET  ?profile=id : profil public · GET ?community=1 : événement communautaire de la semaine
+//  Sauvegarde dans le compte GameBank (en-tête Authorization: Bearer <jeton de /api/auth>) :
+//  GET  ?cloud=1 : { save, at } (save = null si rien n'est encore enregistré)
+//  POST { action: "cloud-save", save, base } : enregistre si `base` est la version en ligne actuelle,
+//       sinon 409 avec la version en ligne (deux appareils ont joué : le joueur choisit laquelle garder).
 const crypto = require("crypto");
 const kv = require("./_lib/kv");
 const { send, fail, body, ip, handler, str } = require("./_lib/http");
+const A = require("./_lib/auth");
+const SAVE_MAX = 600000; // octets : une collection pleine tient très largement dedans
 
 const BOARDS = ["rarest", "collection", "evolved", "recipes", "generations"];
 const COMMUNITY_GOAL = 1000000;
@@ -33,7 +39,7 @@ function weekKey(d = new Date()) {
 /** Nettoie et borne tout ce qui vient du jeu. */
 function clean(b) {
   const name = str(b.name, 20).replace(/[\u0000-\u001f<>]/g, "") || "Explorateur";
-  const best = Math.min(14, Math.max(-1, Math.floor(Number(b.best)) || -1)); // 15 raretés (0 à 14)
+  const best = Math.min(19, Math.max(-1, Math.floor(Number(b.best)) || -1)); // 20 raretés (0 à 19)
   const showcase = Array.from({ length: 10 }, (_, i) => {
     const x = Array.isArray(b.showcase) ? b.showcase[i] : null;
     if (!x || !PIXEL.test(String(x.s || ""))) return null;
@@ -69,6 +75,31 @@ async function submit(req, res, b) {
   send(res, 200, { ok: true });
 }
 
+function account(req) {
+  const s = A.session(req);
+  if (!s) throw fail(401, "Connecte-toi pour sauvegarder ta progression.");
+  return `op:save:${s.email}`;
+}
+async function cloudLoad(req, res) {
+  const k = account(req);
+  const d = await kv.getJSON(k);
+  send(res, 200, d ? { save: d.save, at: d.at } : { save: null, at: 0 });
+}
+async function cloudSave(req, res, b) {
+  const k = account(req);
+  if (await kv.tooMany(`rl:ops:${k}`, 120, 3600)) throw fail(429, "Trop de sauvegardes d'un coup, réessaie dans un moment.");
+  const save = b.save;
+  if (!save || typeof save !== "object" || Array.isArray(save) || save.v !== 2 || !Array.isArray(save.inv)) throw fail(400, "Sauvegarde invalide.");
+  const text = JSON.stringify(save);
+  if (text.length > SAVE_MAX) throw fail(413, "Sauvegarde trop grosse.");
+  const cur = await kv.getJSON(k);
+  const base = Math.floor(Number(b.base)) || 0;
+  if (cur && cur.at !== base && !b.force) return send(res, 409, { error: "Ta progression a changé sur un autre appareil.", save: cur.save, at: cur.at });
+  const at = Math.max(Date.now(), (cur?.at || 0) + 1);
+  await kv.cmd("SET", k, JSON.stringify({ at, save }));
+  send(res, 200, { ok: true, at });
+}
+
 async function gens(req, res, b) {
   const n = int(b.n, 2000);
   if (!n) return send(res, 200, { ok: true });
@@ -101,10 +132,12 @@ module.exports = handler(async (req, res) => {
     const b = body(req);
     if (b.action === "submit") return submit(req, res, b);
     if (b.action === "gen") return gens(req, res, b);
+    if (b.action === "cloud-save") return cloudSave(req, res, b);
     throw fail(400, "Action inconnue.");
   }
   if (req.method !== "GET") throw fail(405, "Méthode non autorisée.");
   const q = req.query || Object.fromEntries(new URL(req.url, "http://x").searchParams);
+  if (q.cloud) return cloudLoad(req, res);
   if (q.board) return board(res, String(q.board), String(q.me || ""));
   if (q.profile) {
     if (!ID.test(String(q.profile))) throw fail(400, "Identifiant invalide.");

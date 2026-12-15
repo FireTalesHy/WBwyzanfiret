@@ -300,12 +300,35 @@
       a.setAttribute("aria-label", label);
       if (newTab) { a.target = "_blank"; a.rel = "noopener"; a.dataset.play = g.slug; }
     }
+    // vidéo de présentation (muette, en boucle) : lancée quand elle est visible, sinon l'affiche
+    if (g.video && !saveData && !reduceMotion && (mode === "now" || !canHover)) {
+      const v = el("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.poster = g.poster; v.src = g.video; v.width = 560; v.height = 315;
+      v.setAttribute("aria-label", `Vidéo de présentation de ${g.title}`);
+      const go = () => { v.preload = "auto"; v.play().catch(() => {}); };
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => { entries.forEach((e) => (e.isIntersecting ? go() : v.pause())); }, { threshold: 0.35 }).observe(a);
+      } else go();
+      a.append(v);
+      if (badge) a.append(el("span", "badge", `<i></i>${esc(g.genre)}`));
+      return a;
+    }
+    if (g.video && canHover && !saveData && !reduceMotion && mode !== "now") {
+      // sur ordinateur, les cartes passent la vidéo au survol
+      a.addEventListener("pointerenter", () => {
+        if (a.querySelector("video")) return;
+        const v = el("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("muted", ""); v.src = g.video; v.className = "shot__hover";
+        a.prepend(v); v.play().catch(() => {});
+      }, { once: true });
+    }
     const img = el("img");
     img.alt = `Extrait de gameplay de ${g.title}`;
     img.width = 560;
     img.height = 315;
     img.decoding = "async";
-    const useGif = () => { if (img.dataset.live !== "1") { img.dataset.live = "1"; img.src = g.gif; } };
+    const useGif = () => { if (g.video) return; if (img.dataset.live !== "1") { img.dataset.live = "1"; img.src = g.gif; } };
     if (mode === "now" && !saveData) {
       a.style.background = `center / cover url("${g.poster}")`;
       img.src = g.gif;
