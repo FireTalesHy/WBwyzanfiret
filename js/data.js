@@ -34,7 +34,7 @@ window.SITE = {
       slug: "onepixel",
       theme: "pixel",
       kicker: "Nouveau · Pixels infinis",
-      pitch: "Un seul pixel peut tout changer, et il en existe une infinité. Frappe avec ta pioche, regarde les pixels défiler, et vise les 50 légendes jusqu'au pixel ONE, une chance sur 10 000 milliards.",
+      pitch: "Un seul pixel peut tout changer, et il en existe une infinité. Frappe avec ta pioche, espère le coup critique ou l'éclipse, regarde les pixels défiler, et vise les 50 légendes jusqu'au pixel ONE.",
       sprites: ["assets/sprites/op-one.png", "assets/sprites/op-ouroboros.png", "assets/sprites/op-pick-neon.png", "assets/sprites/op-chronos.png"],
     },
     {
@@ -430,25 +430,27 @@ window.SITE = {
       dev: "firetaleshy",
       team: [{ id: "firetaleshy", role: "dev" }],
       description:
-        "Un jeu de collection où chaque pixel est généré pour toi seul : une infinité de pixels, 15 raretés, 30 pioches pour augmenter ta chance, et 50 légendes à trouver jusqu'au pixel ONE.",
+        "Un jeu de collection où chaque pixel est généré pour toi seul : une infinité de pixels, 15 raretés, 30 pioches, des frappes critiques et des événements aléatoires pour la chance, et 50 légendes à trouver jusqu'au pixel ONE.",
       story: [
         "Appuie sur Générer : ta pioche frappe, les pixels défilent, ralentissent… et la rareté du tien claque en grand à l'écran. Sa silhouette, sa texture, ses couleurs et son nom sont tirés d'une graine : il en existe une infinité, tous différents.",
         "Quinze raretés, du Commun (1 sur 2) au Transcendant (1 sur 750 000), puis Céleste, Astral, Cosmique, Éternel, Primordial, Infini et ONE (1 sur 10 000 milliards). Au-delà de Transcendant, il n'existe que 50 pixels, nommés et toujours identiques : les légendes du Panthéon.",
-        "Ta seule source de chance, c'est ta pioche : trente pioches, du bois à la Pioche ONE (×50 milliards), achetées avec les crédits de tes pixels. Fusionne 4 pixels pour en obtenir un nouveau (4 de la même rareté montent d'un cran), garde tes favoris, remplis ta vitrine et grimpe au classement mondial. Le site du jeu (firetaleshy.github.io/OnePixel) propose une démo.",
+        "Ta chance, c'est ta pioche (trente pioches, du bois à la Pioche ONE ×50 milliards) multipliée par la frappe de chaque tirage, jusqu'au méga critique ×25, et par les événements surprises : pluie de chance, filon doré, éclipse, pluie de météorites, alignement cosmique. Fusionne 4 pixels pour en obtenir un nouveau (4 de la même rareté montent d'un cran), garde tes favoris, remplis ta vitrine et grimpe au classement mondial. Le site du jeu (firetaleshy.github.io/OnePixel) propose une démo.",
       ],
-      facts: ["Pixels infinis", "15 raretés, 50 légendes", "30 pioches", "Classement mondial"],
+      facts: ["Pixels infinis", "15 raretés, 50 légendes", "Frappes et événements", "Classement mondial"],
       tips: [
         { title: "Pour bien débuter", items: [
           "Génère sans t'arrêter : chaque pixel rapporte des crédits, plus il est rare plus il vaut cher.",
-          "Achète ta pioche suivante dès que la barre sous le bouton est pleine : c'est la seule façon d'augmenter ta chance.",
+          "Achète ta pioche suivante dès que la barre sous le bouton est pleine : c'est la base de ta chance, que la frappe de chaque tirage multiplie encore.",
           "Touche ton pixel pour ouvrir sa fiche : mets en favori ceux que tu veux garder, ils ne seront jamais recyclés ni fusionnés.",
         ] },
         { title: "Chaque jour", items: [
           "Le pixel du jour n'existe que 24 heures : une chance sur 300 à chaque tirage.",
           "Réussis la chasse aux couleurs (5 pixels d'une couleur) et une fusion pour gagner 1 200 crédits.",
           "Enchaîne les tirages sans traîner : ton combo grimpe jusqu'à 50 et double tes crédits.",
+          "Quand un événement arrive (barre colorée au-dessus du pixel), joue à fond : ta chance est multipliée jusqu'à ×25 pendant quelques secondes.",
         ] },
         { title: "Pour progresser", items: [
+          "Collection pleine ? ⚡ Fusion express fusionne d'un coup tous tes Communs, Peu communs et Rares, en cascade.",
           "Regarde les fusions proposées : 4 pixels de la même rareté donnent la rareté au-dessus.",
           "Recycle tes Communs en un clic quand ta collection se remplit, et agrandis ton Coffre à l'Atelier.",
           "Les légendes apparaissent en silhouettes dans le Panthéon de ta collection : avec une bonne pioche, elles finissent par tomber.",
