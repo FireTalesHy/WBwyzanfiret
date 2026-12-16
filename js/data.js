@@ -483,7 +483,7 @@ window.SITE = {
           ],
         },
         {
-          title: "Trente pioches",
+          title: "Trente-huit pioches",
           kind: "roster",
           items: [
             { img: "assets/sprites/op-pick-or.png", name: "Pioche en or", tag: "×5", sub: "2 000 crédits" },

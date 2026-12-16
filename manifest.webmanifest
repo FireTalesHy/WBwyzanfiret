@@ -1,7 +1,7 @@
 {
   "name": "GameBank",
   "short_name": "GameBank",
-  "description": "Les jeux web de Wyzan et FireTalesHy : YokusoTD, Pechadophin, Rap Manager, CookFactory et RIFT HUNTER.",
+  "description": "Les jeux web de Wyzan et FireTalesHy : YokusoTD, Pechadophin, Rap Manager, CookFactory, RIFT HUNTER et ONE PIXEL.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
