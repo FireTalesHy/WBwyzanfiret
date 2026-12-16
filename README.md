@@ -82,4 +82,5 @@ manifest.webmanifest    installation sur l'écran d'accueil
 sitemap.xml, robots.txt référencement
 vercel.json             réglages d'hébergement Vercel
 api/onepixel.js         classement en ligne de ONE PIXEL (profils, 5 classements, objectif communautaire ; clés « gb:op:* » dans Redis)
+api/duel.js             duels en direct de ONE PIXEL (tirages faits par le serveur, salons privés, fantômes, épreuve du jour, points) ; règles dans api/_lib/duel.js
 ```
